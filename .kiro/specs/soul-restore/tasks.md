@@ -47,7 +47,7 @@ Generate a Kiro context pack (steering, resurrection spec, test-on-save hook) fr
   - Create `packages/core/tests/soul-restore/build-kiro-pack.test.ts` with fast-check property tests: output contains exactly the seven paths; every steering file starts with `---\ninclusion: always\n---`; every fatal/serious input finding maps to a task in the generated `tasks.md`; every path starts with `.kiro/` and contains no `..`; identical inputs produce byte-identical outputs (no clock reads inside)
   - Create `packages/core/tests/soul-restore/zip-pack.test.ts` — unzip round-trip: entries equal pack paths/contents; no absolute or `..` entry paths
 
-- [ ] 7. Soul-restore route handler (web)
+- [x] 7. Soul-restore route handler (web)
   - Depends on: 6
   - Create `apps/web/app/api/soul-restore/route.ts` POST handler: validate body (AutopsyReport, owner, name); fetch README and top-level tree via `github.ts` (revalidate 3600); resolve target Node LTS via existing `resolveLtsAlias`; build `KiroPackInput`; call `buildKiroPack`; call `polishProductSummary` and patch `product.md`; `zipPack`; return `{ files, zip: base64 }`
   - Extend `apps/web/lib/github.ts` with a tree/contents listing helper for the repo root

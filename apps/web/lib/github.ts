@@ -221,6 +221,66 @@ export async function fetchDirListing(
   return Array.isArray(body) && body.length > 0;
 }
 
+/** A single entry returned by the GitHub contents API for a directory. */
+interface GitHubTreeEntry {
+  name: string;
+  type: 'file' | 'dir' | 'symlink' | 'submodule';
+}
+
+/**
+ * Fetch the top-level tree of a repository (root directory listing).
+ *
+ * Returns a `RepoTree` with the names of top-level directories and files.
+ * On any failure (404, rate-limit, network error) returns an empty tree so
+ * Soul Restore pack generation can still proceed with TODO placeholders
+ * (REQ-S8.3 error handling).
+ */
+export async function fetchRootTree(
+  owner: string,
+  repo: string,
+): Promise<{ topLevelDirs: string[]; topLevelFiles: string[] }> {
+  const url = `${GITHUB_API}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/`;
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      next: { revalidate: 3600 },
+      headers: {
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        ...authHeaders(),
+      },
+    });
+  } catch {
+    return { topLevelDirs: [], topLevelFiles: [] };
+  }
+
+  if (!res.ok) return { topLevelDirs: [], topLevelFiles: [] };
+
+  let body: unknown;
+  try {
+    body = await res.json();
+  } catch {
+    return { topLevelDirs: [], topLevelFiles: [] };
+  }
+
+  if (!Array.isArray(body)) return { topLevelDirs: [], topLevelFiles: [] };
+
+  const entries = body as GitHubTreeEntry[];
+  const topLevelDirs: string[] = [];
+  const topLevelFiles: string[] = [];
+
+  for (const entry of entries) {
+    if (typeof entry.name !== 'string' || entry.name === '') continue;
+    if (entry.type === 'dir') {
+      topLevelDirs.push(entry.name);
+    } else if (entry.type === 'file') {
+      topLevelFiles.push(entry.name);
+    }
+  }
+
+  return { topLevelDirs, topLevelFiles };
+}
+
 // ---------------------------------------------------------------------------
 // Link header parser
 // ---------------------------------------------------------------------------

@@ -44,3 +44,15 @@ export function resolveLtsAlias(alias: string): number | null {
   const major = Object.hasOwn(LTS_TABLE, codename) ? LTS_TABLE[codename] : undefined;
   return major !== undefined ? major : null;
 }
+
+/**
+ * Returns the newest Node.js LTS major known to the codename table.
+ *
+ * Callers that need a "target Node.js LTS" without a repo-specific alias
+ * (e.g. the Soul Restore route handler resolving `targetNodeLts`) use this.
+ *
+ * Pure function — no I/O, no side effects.
+ */
+export function latestActiveLtsMajor(): number {
+  return Math.max(...Object.values(LTS_TABLE));
+}
