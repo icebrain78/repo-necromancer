@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Core typecheck and tests",
+      "trigger": "PostFileSave",
+      "description": "After saving a TypeScript file under packages/core, run tsc --noEmit and the vitest suite for packages/core",
+      "matcher": "packages/core/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "cd /mnt/external/work/repo-necromancer && pnpm --filter ./packages/core exec tsc --noEmit && pnpm --filter ./packages/core run test",
+        "timeout": 300
+      }
+    }
+  ]
+}

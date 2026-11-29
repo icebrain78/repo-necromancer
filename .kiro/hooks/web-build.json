@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Web production build",
+      "trigger": "PostFileSave",
+      "description": "After saving a web app source or config file, run a production next build for apps/web",
+      "matcher": "apps/web/.*\\.(ts|tsx)$|next\\.config\\.|tailwind\\.config\\.|postcss\\.config\\.",
+      "action": {
+        "type": "command",
+        "command": "cd /mnt/external/work/repo-necromancer && pnpm --filter ./apps/web exec next build",
+        "timeout": 300
+      }
+    }
+  ]
+}

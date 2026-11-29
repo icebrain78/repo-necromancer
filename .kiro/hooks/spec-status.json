@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Spec status README update",
+      "trigger": "PostFileSave",
+      "description": "After saving a spec tasks.md, update the README Status section with per-spec completed and total task counts",
+      "matcher": "\\.kiro/specs/.*/tasks\\.md$",
+      "action": {
+        "type": "agent",
+        "prompt": "A spec tasks.md file was just saved. Count the completed (checked) and total tasks for every spec under .kiro/specs/, then update the 'Status' section of README.md with a table showing spec name, completed tasks, and total tasks. Use only the checkbox state (- [x] vs - [ ]) in each tasks.md to determine completion."
+      }
+    }
+  ]
+}

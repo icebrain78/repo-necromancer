@@ -5,4 +5,9 @@ Resurrect abandoned GitHub repositories - diagnose why they died, bring the buil
 Built for Kiroween 2026 (Resurrection category) with Kiro. See `.kiro/` for the steering, specs and hooks used to build it.
 
 ## Status
-Work in progress.
+
+| Spec | Completed | Total |
+|---|---|---|
+| autopsy | 10 | 10 |
+| autopsy-fixes | 4 | 4 |
+| graveyard | 13 | 13 |

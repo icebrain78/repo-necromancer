@@ -54,7 +54,7 @@ Four targeted fixes for bugs found against real repos. All changes are in `packa
     - Property test: empty input → null (existing; must still pass)
   - Verification: `pnpm --filter ./packages/core run test` passes; `pnpm --filter ./packages/core exec tsc --noEmit` passes; `pnpm --filter ./apps/web exec next build` passes
 
-- [ ] 4. Add Kiro agent hooks for core typecheck, web build, and spec-status README update
+- [x] 4. Add Kiro agent hooks for core typecheck, web build, and spec-status README update
   - Depends on: none
   - Create `.kiro/hooks/core-typecheck.json`:
     - `version: "v1"`, one hook entry with `trigger: "PostFileSave"`, `matcher: "packages/core/.*\\.ts$"`, `action.type: "command"`, command: `cd /mnt/external/work/repo-necromancer && pnpm --filter ./packages/core exec tsc --noEmit && pnpm --filter ./packages/core run test`
