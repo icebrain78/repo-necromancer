@@ -63,7 +63,7 @@ Generate a Kiro context pack (steering, resurrection spec, test-on-save hook) fr
   - Update `apps/web/app/autopsy/page.tsx`: pass the serialised `AutopsyReport` to `RestoreSoulButton`; place it after the findings sections, before the disabled Resurrect button
   - Verify the dark graveyard theme tokens and accessibility (semantic headings, `aria-label` on the download anchor) carry over
 
-- [ ] 10. Integration test with fixture data
+- [x] 10. Integration test with fixture data
   - Depends on: 7, 9
   - Create `packages/core/tests/soul-restore/soul-restore-integration.test.ts`: use the Dead repo fixture from the autopsy feature; mock all network; `LLM_PROVIDER=none`; assert the pack contains all seven files, `tasks.md` includes one task per finding (including `node-eol` with acceptance criterion "npm install && npm test pass on Node 22"-style wording), and the zip round-trips
   - Add a route-handler level test (mocked fetch) asserting `/api/soul-restore` returns 200 with `{ files, zip }` and that a README-fetch failure still yields a valid pack with TODO placeholders
