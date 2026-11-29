@@ -8,9 +8,9 @@
       "matcher": "packages/core/.*\\.ts$",
       "action": {
         "type": "command",
-        "command": "cd /mnt/external/work/repo-necromancer && pnpm --filter ./packages/core exec tsc --noEmit && pnpm --filter ./packages/core run test",
-        "timeout": 300
-      }
+        "command": "pnpm --filter ./packages/core exec tsc --noEmit && pnpm --filter ./packages/core run test"
+      },
+      "timeout": 300
     }
   ]
 }

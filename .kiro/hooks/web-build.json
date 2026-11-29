@@ -8,9 +8,9 @@
       "matcher": "apps/web/.*\\.(ts|tsx)$|next\\.config\\.|tailwind\\.config\\.|postcss\\.config\\.",
       "action": {
         "type": "command",
-        "command": "cd /mnt/external/work/repo-necromancer && pnpm --filter ./apps/web exec next build",
-        "timeout": 300
-      }
+        "command": "pnpm --filter ./apps/web exec next build"
+      },
+      "timeout": 300
     }
   ]
 }
