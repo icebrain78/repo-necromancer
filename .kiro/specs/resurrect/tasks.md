@@ -17,7 +17,7 @@ Build the Resurrect feature: a worker (`apps/worker`) that clones a dead repo, r
   - Export all new types from the `packages/core` package entry point
   - Create `packages/core/src/resurrect/` directory with an `index.ts` barrel that re-exports all resurrect utilities as they are created in subsequent tasks
 
-- [ ] 2. Test output parsers (core)
+- [x] 2. Test output parsers (core)
   - Depends on: 1
   - Create `packages/core/src/resurrect/parse-mocha.ts` with `parseMocha(output: string): TestCounts | null` matching `(\d+) passing` and `(\d+) failing` lines
   - Create `packages/core/src/resurrect/parse-tap.ts` with `parseTap(output: string): TestCounts | null` matching TAP `# tests` / `# fail` summary lines or counting `not ok` lines against `1..N`

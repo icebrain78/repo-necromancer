@@ -19,4 +19,9 @@ export type {
   SandboxRunner,
   PatchApplier,
   SandboxOpts,
-} from '../types.ts';
+} from '../types.js';
+
+export { parseMocha } from './parse-mocha.js';
+export { parseTap } from './parse-tap.js';
+export { parseAva } from './parse-ava.js';
+export { parseTestOutput } from './parse-test-output.js';
