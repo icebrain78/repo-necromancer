@@ -12,6 +12,8 @@
     "./soul-restore/build-structure-steering": "./src/soul-restore/build-structure-steering.ts",
     "./soul-restore/build-resurrection-spec": "./src/soul-restore/build-resurrection-spec.ts",
     "./soul-restore/build-test-hook": "./src/soul-restore/build-test-hook.ts",
+    "./soul-restore/build-kiro-pack": "./src/soul-restore/build-kiro-pack.ts",
+    "./soul-restore/zip-pack": "./src/soul-restore/zip-pack.ts",
     "./detect-node": "./src/detect-node.ts",
     "./extract-node-version": "./src/extract-node-version.ts",
     "./resolve-lts-alias": "./src/resolve-lts-alias.ts",
@@ -37,5 +39,8 @@
     "fast-check": "^3.22.0",
     "typescript": "^5.5.0",
     "vitest": "^2.1.0"
+  },
+  "dependencies": {
+    "fflate": "0.8.2"
   }
 }

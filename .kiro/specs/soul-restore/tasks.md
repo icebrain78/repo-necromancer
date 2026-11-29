@@ -39,7 +39,7 @@ Generate a Kiro context pack (steering, resurrection spec, test-on-save hook) fr
   - Extend `packages/core/llm` with `polishProductSummary(rawSummary, repoName, description): Promise<string>` in `none-provider.ts` (returns input unchanged), `anthropic-provider.ts` (cached system prompt with `cache_control: { type: "ephemeral" }`, logs `cache_creation_input_tokens` and `cache_read_input_tokens`), `local-provider.ts`, and `index.ts` (env dispatch, fallback to `rawSummary` on any error)
   - Create `packages/core/tests/llm/polish-product-summary.test.ts` with `LLM_PROVIDER=none`: output equals input; all network mocked; no provider makes a call in tests
 
-- [ ] 6. Pack orchestrator and zip (core)
+- [x] 6. Pack orchestrator and zip (core)
   - Depends on: 2, 3, 4, 5
   - Create `packages/core/src/soul-restore/build-kiro-pack.ts` with `buildKiroPack(input): KiroPack` — pure orchestrator calling all five builders, running every path through `sanitizePath`, asserting exactly the seven required paths from REQ-S1.1
   - Add `fflate` as an exact-version dependency of `packages/core`
