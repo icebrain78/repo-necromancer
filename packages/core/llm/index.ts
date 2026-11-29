@@ -61,3 +61,47 @@ export async function generateNarrative(report: AutopsyReport): Promise<string> 
     return fallback.generateNarrative(report);
   }
 }
+
+/**
+ * Rewrites the product `summary` paragraph in `.kiro/steering/product.md`
+ * via the active LLM provider (REQ-S5.1).
+ *
+ * - `none` provider: returns `rawSummary` unchanged, no network call.
+ * - `anthropic` / `local`: sends the summary + repo context to the LLM.
+ * - On any failure, the original `rawSummary` is returned so the pack
+ *   always builds (REQ-S5.2).
+ * - Never sends secrets or file contents beyond the README excerpt (REQ-S6.3).
+ */
+export async function polishProductSummary(
+  rawSummary: string,
+  repoName: string,
+  description: string,
+): Promise<string> {
+  const rawProvider = process.env['LLM_PROVIDER'] ?? 'none';
+  const providerName =
+    rawProvider === 'anthropic' || rawProvider === 'local' ? rawProvider : 'none';
+
+  const config: LlmConfig = { provider: providerName };
+  const anthropicApiKey = process.env['ANTHROPIC_API_KEY'];
+  if (anthropicApiKey !== undefined) config.anthropicApiKey = anthropicApiKey;
+  const anthropicModel = process.env['ANTHROPIC_MODEL'];
+  if (anthropicModel !== undefined) config.anthropicModel = anthropicModel;
+  const localBaseUrl = process.env['LOCAL_LLM_BASE_URL'];
+  if (localBaseUrl !== undefined) config.localBaseUrl = localBaseUrl;
+  const localModel = process.env['LOCAL_LLM_MODEL'];
+  if (localModel !== undefined) config.localModel = localModel;
+
+  let provider: LlmProvider;
+  try {
+    provider = createLlmProvider(config);
+  } catch {
+    return rawSummary;
+  }
+
+  try {
+    return await provider.polishProductSummary(rawSummary, repoName, description);
+  } catch (err) {
+    console.error('[llm] polishProductSummary failed, using rawSummary:', err);
+    return rawSummary;
+  }
+}

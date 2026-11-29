@@ -3,10 +3,22 @@ import type { AutopsyReport } from '../src/types.js';
 /**
  * Minimal interface every LLM provider must implement.
  * Implementations are responsible for their own error handling and fallback
- * behaviour is handled at the `generateNarrative` level in `index.ts`.
+ * behaviour is handled at the `generateNarrative` / `polishProductSummary`
+ * level in `index.ts`.
  */
 export interface LlmProvider {
   generateNarrative(report: AutopsyReport): Promise<string>;
+
+  /**
+   * Rewrites the product `summary` paragraph for `.kiro/steering/product.md`
+   * (REQ-S5.1). Receives only `rawSummary`, `repoName` and `description` —
+   * never secrets or further file contents (REQ-S6.3).
+   */
+  polishProductSummary(
+    rawSummary: string,
+    repoName: string,
+    description: string,
+  ): Promise<string>;
 }
 
 /**

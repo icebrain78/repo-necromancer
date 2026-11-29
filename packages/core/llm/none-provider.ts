@@ -17,6 +17,14 @@ export class NoneProvider implements LlmProvider {
   async generateNarrative(report: AutopsyReport): Promise<string> {
     return buildNarrative(report);
   }
+
+  /**
+   * Returns `rawSummary` unchanged (REQ-S5.1 — `none` provider makes no
+   * network call and applies no transformation).
+   */
+  async polishProductSummary(rawSummary: string): Promise<string> {
+    return rawSummary;
+  }
 }
 
 /** Exported as a plain function so tests can call it synchronously. */

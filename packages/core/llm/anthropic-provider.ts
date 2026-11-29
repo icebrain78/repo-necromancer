@@ -1,12 +1,24 @@
 import type { AutopsyReport } from '../src/types.js';
 import type { LlmProvider, LlmConfig } from './types.js';
 
-/** Stable system prompt sent with prompt-caching enabled. */
-const SYSTEM_PROMPT =
+/** Stable system prompt for autopsy narrative, sent with prompt-caching enabled. */
+const NARRATIVE_SYSTEM_PROMPT =
   'You are a spooky but factual coroner examining dead GitHub repositories. ' +
   'Write a 3–5 sentence report using only the structured findings provided. ' +
   'Never invent package names, version numbers, or dates. ' +
   'Use atmospheric but professional language.';
+
+/**
+ * Stable system prompt for the product summary polish pass (REQ-S5.1 / REQ-S5.3).
+ * Sent with `cache_control: { type: "ephemeral" }` so repeated calls benefit
+ * from prompt caching. This prompt never receives secrets or file contents
+ * beyond the README excerpt (REQ-S6.3).
+ */
+const POLISH_SYSTEM_PROMPT =
+  'You are a technical writer helping document a GitHub repository. ' +
+  'Rewrite the following product summary paragraph to be clear and engaging. ' +
+  'Keep it to 2–4 sentences. ' +
+  'Use only the information provided; do not invent features, version numbers, or facts.';
 
 /**
  * LLM provider that calls the Anthropic Claude Messages API.
@@ -15,8 +27,8 @@ const SYSTEM_PROMPT =
  * so repeated calls with the same system prompt benefit from prompt caching.
  * Cache token counts are logged to stdout on every call.
  *
- * Throws on any non-200 response; `generateNarrative` in `index.ts` catches
- * the error and falls back to the none-provider.
+ * Throws on any non-200 response; `generateNarrative` / `polishProductSummary`
+ * in `index.ts` catch the error and fall back to the none-provider.
  */
 export class AnthropicProvider implements LlmProvider {
   private readonly apiKey: string;
@@ -36,13 +48,36 @@ export class AnthropicProvider implements LlmProvider {
       findings: report.findings,
     });
 
+    return this.#callMessages(NARRATIVE_SYSTEM_PROMPT, userContent);
+  }
+
+  /**
+   * Rewrites the product summary paragraph using Claude (REQ-S5.1 / REQ-S5.3).
+   * The stable system prompt is cached. Logs cache token counts per call.
+   */
+  async polishProductSummary(
+    rawSummary: string,
+    repoName: string,
+    description: string,
+  ): Promise<string> {
+    const userContent =
+      `${rawSummary}\nRepository: ${repoName}\nDescription: ${description}`;
+
+    return this.#callMessages(POLISH_SYSTEM_PROMPT, userContent);
+  }
+
+  /**
+   * Shared internal caller: sends a single-turn chat message with a cached
+   * system prompt and returns the first text content block.
+   */
+  async #callMessages(systemPrompt: string, userContent: string): Promise<string> {
     const body = {
       model: this.model,
       max_tokens: 512,
       system: [
         {
           type: 'text',
-          text: SYSTEM_PROMPT,
+          text: systemPrompt,
           cache_control: { type: 'ephemeral' },
         },
       ],
@@ -75,7 +110,7 @@ export class AnthropicProvider implements LlmProvider {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const data = (await response.json()) as Record<string, any>;
 
-    // Log cache token usage per REQ-A5.1 / tech steering
+    // Log cache token usage per REQ-S5.3 / tech steering
     const usage = data['usage'] as Record<string, number> | undefined;
     if (usage) {
       console.log(

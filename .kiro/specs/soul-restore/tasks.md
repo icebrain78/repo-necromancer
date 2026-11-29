@@ -34,7 +34,7 @@ Generate a Kiro context pack (steering, resurrection spec, test-on-save hook) fr
   - Create `packages/core/src/soul-restore/build-test-hook.ts` with `buildTestHook(input): KiroFile` producing `.kiro/hooks/test-on-save.json` matching the existing hook schema (version v1, hooks[] with name/trigger/description/matcher/action.command/timeout); command from `scripts.test` when real, else `npm test` fallback; matcher derived from TypeScript presence
   - Create `packages/core/tests/soul-restore/build-test-hook.test.ts` — unit tests for real command, npm placeholder fallback, TS vs JS matcher; property test: output always parses as JSON with the required schema fields
 
-- [ ] 5. LLM polish pass (core)
+- [x] 5. LLM polish pass (core)
   - Depends on: autopsy task 5 (LLM provider module)
   - Extend `packages/core/llm` with `polishProductSummary(rawSummary, repoName, description): Promise<string>` in `none-provider.ts` (returns input unchanged), `anthropic-provider.ts` (cached system prompt with `cache_control: { type: "ephemeral" }`, logs `cache_creation_input_tokens` and `cache_read_input_tokens`), `local-provider.ts`, and `index.ts` (env dispatch, fallback to `rawSummary` on any error)
   - Create `packages/core/tests/llm/polish-product-summary.test.ts` with `LLM_PROVIDER=none`: output equals input; all network mocked; no provider makes a call in tests
