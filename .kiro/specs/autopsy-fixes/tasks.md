@@ -25,7 +25,7 @@ Four targeted fixes for bugs found against real repos. All changes are in `packa
     - All existing tests must continue to pass
   - Verification: `pnpm --filter ./packages/core run test` passes; `pnpm --filter ./packages/core exec tsc --noEmit` passes; `pnpm --filter ./apps/web exec next build` passes
 
-- [ ] 2. Fix `buildRuntimeFinding` to always emit `node-version-unknown` and handle Node 0.x as EOL
+- [x] 2. Fix `buildRuntimeFinding` to always emit `node-version-unknown` and handle Node 0.x as EOL
   - Depends on: 1
   - In `packages/core/src/autopsy/build-runtime-finding.ts`:
     - Remove the early-return `if (majorVersion === null && eolDate === null) return []`

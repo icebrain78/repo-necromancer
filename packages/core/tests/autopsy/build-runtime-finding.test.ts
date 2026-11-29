@@ -9,23 +9,37 @@ afterEach(() => {
 // ── Unit tests ────────────────────────────────────────────────────────────────
 
 describe('buildRuntimeFinding – unit tests', () => {
-  it('returns [] when both majorVersion and eolDate are null', () => {
-    expect(buildRuntimeFinding(null, null)).toEqual([]);
-  });
-
-  it('returns "node-version-unknown" (minor) when majorVersion is null but eolDate is provided', () => {
-    const findings = buildRuntimeFinding(null, '2020-04-30');
+  it('regression (tslide case): returns "node-version-unknown" (minor) when both majorVersion and eolDate are null', () => {
+    const findings = buildRuntimeFinding(null, null);
     expect(findings).toHaveLength(1);
     expect(findings[0]?.id).toBe('node-version-unknown');
     expect(findings[0]?.severity).toBe('minor');
     expect(findings[0]?.category).toBe('runtime');
   });
 
-  it('returns "node-version-unknown" (minor) when majorVersion is 0 and eolDate is null', () => {
-    const findings = buildRuntimeFinding(0, null);
+  it('regression: returns "node-version-unknown" (minor) when majorVersion is null but eolDate is provided', () => {
+    const findings = buildRuntimeFinding(null, '2020-01-01');
     expect(findings).toHaveLength(1);
     expect(findings[0]?.id).toBe('node-version-unknown');
     expect(findings[0]?.severity).toBe('minor');
+    expect(findings[0]?.category).toBe('runtime');
+  });
+
+  it('regression (medium-cli case): majorVersion 0 is always EOL, even when eolDate is null', () => {
+    const findings = buildRuntimeFinding(0, null);
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.id).toBe('node-eol');
+    expect(findings[0]?.severity).toBe('fatal');
+    expect(findings[0]?.category).toBe('runtime');
+    expect(findings[0]?.evidence).toContain('2016-04-30');
+  });
+
+  it('regression: majorVersion 0 is EOL even with a future eolDate', () => {
+    const findings = buildRuntimeFinding(0, '2099-01-01');
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.id).toBe('node-eol');
+    expect(findings[0]?.severity).toBe('fatal');
+    expect(findings[0]?.evidence).toContain('2016-04-30');
   });
 
   it('returns [] when majorVersion is valid but eolDate is null (cannot determine EOL)', () => {
