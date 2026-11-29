@@ -39,6 +39,7 @@ import { AutopsyHeader } from '../../components/AutopsyHeader';
 import { FindingsGroup } from '../../components/FindingsGroup';
 import { DownloadReportButton } from '../../components/DownloadReportButton';
 import { ResurrectButton } from '../../components/ResurrectButton';
+import { RestoreSoulButton } from '../../components/RestoreSoulButton';
 
 // ---------------------------------------------------------------------------
 // Param validation (REQ-A1.2)
@@ -313,6 +314,11 @@ export default async function AutopsyPage({ searchParams }: PageProps) {
           <p className="text-stone-400">No issues found — this repository may still have a pulse.</p>
         )}
       </main>
+
+      {/* Soul Restore – placed after findings, before the Resurrect step (task 9) */}
+      <section aria-label="Restore soul" className="mt-8">
+        <RestoreSoulButton report={report} owner={owner} name={name} />
+      </section>
 
       <footer className="mt-8 flex gap-4">
         <DownloadReportButton

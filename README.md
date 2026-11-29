@@ -11,4 +11,4 @@ Built for Kiroween 2026 (Resurrection category) with Kiro. See `.kiro/` for the 
 | autopsy | 10 | 10 |
 | autopsy-fixes | 4 | 4 |
 | graveyard | 13 | 13 |
-| soul-restore | 8 | 12 |
+| soul-restore | 9 | 12 |

@@ -58,7 +58,7 @@ Generate a Kiro context pack (steering, resurrection spec, test-on-save hook) fr
   - Create `apps/web/components/RestoreSoulButton.tsx` ("use client"): "Restore Soul" button, loading state "Summoning context…", POSTs report to `/api/soul-restore`, renders `KiroPackPreview` on success, inline error "Soul escaped — try again" on failure, descriptive `aria-label`
   - Create `apps/web/components/KiroPackPreview.tsx` ("use client"): indented file tree grouped under `steering/`, `specs/resurrection/`, `hooks/`; expandable code preview per file (capped 20 lines); "Download .kiro pack (zip)" anchor built from a decoded base64 Blob with `download="{owner}-{name}-kiro-pack.zip"`
 
-- [ ] 9. Wire into autopsy page (web)
+- [x] 9. Wire into autopsy page (web)
   - Depends on: 8
   - Update `apps/web/app/autopsy/page.tsx`: pass the serialised `AutopsyReport` to `RestoreSoulButton`; place it after the findings sections, before the disabled Resurrect button
   - Verify the dark graveyard theme tokens and accessibility (semantic headings, `aria-label` on the download anchor) carry over
