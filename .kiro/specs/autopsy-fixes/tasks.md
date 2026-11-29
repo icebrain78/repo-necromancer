@@ -10,7 +10,7 @@ Four targeted fixes for bugs found against real repos. All changes are in `packa
 
 ## Tasks
 
-- [ ] 1. Fix `extractNodeVersion` to handle operator whitespace and `x` wildcards
+- [x] 1. Fix `extractNodeVersion` to handle operator whitespace and `x` wildcards
   - Depends on: none
   - In `packages/core/src/extract-node-version.ts`, update `parseMajor` to consume optional whitespace after the operator prefix: change `/^[v^~>=<!]+/` to `/^[v^~>=<!]+\s*/`
   - After stripping the operator+space, treat the result as unknown when it is exactly `"*"`, `"x"`, or `""` (return `null`); `"4.x"` strips the `.x` suffix and returns `"4"`; a leading integer is still extracted by the existing `/^(\d+)/` match

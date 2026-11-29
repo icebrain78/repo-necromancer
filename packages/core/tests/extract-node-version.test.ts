@@ -142,6 +142,34 @@ describe('extractNodeVersion – priority and edge cases', () => {
   });
 });
 
+// ── Regression tests: whitespace + wildcard handling (task 1) ────────────────
+
+describe('extractNodeVersion – whitespace and wildcard regressions', () => {
+  it('>= 0.11.x (medium-cli case) → "0"', () => {
+    expect(extractNodeVersion('>= 0.11.x', undefined)).toBe('0');
+  });
+
+  it('>= 16 (space after operator) → "16"', () => {
+    expect(extractNodeVersion('>= 16', undefined)).toBe('16');
+  });
+
+  it('~ 4 (space after tilde) → "4"', () => {
+    expect(extractNodeVersion('~ 4', undefined)).toBe('4');
+  });
+
+  it('"*" alone (unbounded wildcard) → null', () => {
+    expect(extractNodeVersion('*', undefined)).toBeNull();
+  });
+
+  it('"x" alone (unbounded wildcard) → null', () => {
+    expect(extractNodeVersion('x', undefined)).toBeNull();
+  });
+
+  it('"4.x" (versioned wildcard) → "4"', () => {
+    expect(extractNodeVersion('4.x', undefined)).toBe('4');
+  });
+});
+
 // ── Property-based tests ──────────────────────────────────────────────────────
 
 describe('extractNodeVersion – property tests', () => {
@@ -262,6 +290,27 @@ describe('extractNodeVersion – property tests', () => {
           return result === String(major);
         },
       ),
+    );
+  });
+
+  /**
+   * For any string of the form `op SPACE digits`, where op is a non-empty
+   * string of operator characters (>=, ~, ^, etc.), extractNodeVersion returns
+   * the numeric string of digits.
+   */
+  it('op + space + digits always extracts the numeric string', () => {
+    const opChars = fc.stringOf(
+      fc.constantFrom(...('^~>=<!v'.split('') as [string, ...string[]])),
+      { minLength: 1, maxLength: 3 },
+    );
+    const digits = fc.nat({ max: 999 }).map(String);
+
+    fc.assert(
+      fc.property(opChars, digits, (op, num) => {
+        const input = `${op} ${num}`;
+        const result = extractNodeVersion(input, undefined);
+        return result === num;
+      }),
     );
   });
 });

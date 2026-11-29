@@ -29,9 +29,16 @@ function parseMajor(raw: string): string | null {
     return trimmed.toLowerCase();
   }
 
-  // Strip recognised range operators and 'v' prefix, then extract the leading integer.
-  // Handles: v18, 18, >=16, ^14, ~12, <=10, >8, 18.3.0, >=16.0.0 <18, etc.
-  const stripped = trimmed.replace(/^[v^~>=<!]+/, '').trim();
+  // Strip recognised range operators and 'v' prefix (including optional trailing
+  // whitespace after the operator), then extract the leading integer.
+  // Handles: v18, 18, >=16, >= 16, ^14, ~ 4, <=10, >8, 18.3.0, >=16.0.0 <18,
+  //          >= 0.11.x, 4.x, etc.
+  const stripped = trimmed.replace(/^[v^~>=<!]+\s*/, '');
+
+  // Reject unbounded wildcards: "*" alone, "x" alone, or empty after stripping.
+  if (stripped === '*' || stripped === 'x' || stripped === '') {
+    return null;
+  }
 
   const match = /^(\d+)/.exec(stripped);
   if (match === null) {
