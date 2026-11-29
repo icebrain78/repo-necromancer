@@ -47,11 +47,11 @@ function slotOf(finding: AutopsyFinding): number {
 
 /**
  * Selects the single most critical finding from the array using deterministic
- * priority rules (REQ-A4.1):
+ * severity-first priority rules (REQ-B2):
  *
- * 1. Category priority (see PRIORITY_SLOTS above).
- * 2. Among equal priority, prefer higher severity (`fatal` > `serious` > `minor`).
- * 3. Among equal priority and severity, prefer the finding whose `id` comes
+ * 1. Severity (`fatal` > `serious` > `minor`).
+ * 2. Within the same severity tier, category priority (see PRIORITY_SLOTS).
+ * 3. Among equal severity and slot, prefer the finding whose `id` comes
  *    first alphabetically.
  *
  * Returns `null` only when `findings` is empty.
@@ -63,22 +63,22 @@ export function pickCauseOfDeath(
   if (findings.length === 0) return null;
 
   return findings.reduce((best, current) => {
-    const slotBest = slotOf(best);
-    const slotCurrent = slotOf(current);
-
-    if (slotCurrent !== slotBest) {
-      return slotCurrent < slotBest ? current : best;
-    }
-
-    // Same slot — compare severity rank
     const sevBest = SEVERITY_RANK[best.severity] ?? 3;
     const sevCurrent = SEVERITY_RANK[current.severity] ?? 3;
 
+    // 1. Severity first
     if (sevCurrent !== sevBest) {
       return sevCurrent < sevBest ? current : best;
     }
 
-    // Same severity — alphabetical tie-break on id
+    // 2. Within same severity: category priority
+    const slotBest = slotOf(best);
+    const slotCurrent = slotOf(current);
+    if (slotCurrent !== slotBest) {
+      return slotCurrent < slotBest ? current : best;
+    }
+
+    // 3. Tie-break: alphabetical id
     return current.id < best.id ? current : best;
   });
 }

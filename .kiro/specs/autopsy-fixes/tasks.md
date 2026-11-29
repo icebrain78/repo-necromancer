@@ -40,7 +40,7 @@ Four targeted fixes for bugs found against real repos. All changes are in `packa
     - Existing positive-major tests unchanged
   - Verification: `pnpm --filter ./packages/core run test` passes; `pnpm --filter ./packages/core exec tsc --noEmit` passes; `pnpm --filter ./apps/web exec next build` passes
 
-- [ ] 3. Fix `pickCauseOfDeath` to rank by severity first, then category priority, then id
+- [x] 3. Fix `pickCauseOfDeath` to rank by severity first, then category priority, then id
   - Depends on: 2
   - In `packages/core/src/autopsy/pick-cause-of-death.ts`, rewrite the comparator in the `reduce` call:
     - Step 1: compare `SEVERITY_RANK[finding.severity]` — lower value wins (fatal=0, serious=1, minor=2)

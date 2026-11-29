@@ -116,6 +116,34 @@ describe('pickCauseOfDeath – unit tests', () => {
     expect(result?.id).toBe('missing-test-script');
   });
 
+  // ── Severity-first ranking (REQ-B2.1, REQ-B2.4) ─────────────────────────────
+
+  it('serious deprecated-deps beats minor known-vulns (regression, bug 2)', () => {
+    const result = pickCauseOfDeath([
+      { ...finding('deprecated-deps', 'serious'), category: 'deprecated-deps' as const },
+      { ...finding('known-vulns', 'minor'), category: 'vulnerabilities' as const },
+    ]);
+    expect(result?.id).toBe('deprecated-deps');
+  });
+
+  it('fatal known-vulns beats serious node-eol (severity first)', () => {
+    const result = pickCauseOfDeath([
+      finding('node-eol', 'serious'),
+      { ...finding('known-vulns', 'fatal'), category: 'vulnerabilities' as const },
+    ]);
+    expect(result?.id).toBe('known-vulns');
+  });
+
+  it('fatal finding beats any minor finding regardless of category', () => {
+    const result = pickCauseOfDeath([
+      finding('node-version-unknown', 'minor'),
+      finding('missing-test-script', 'minor'),
+      finding('dead-ci', 'minor'),
+      { ...finding('known-vulns-moderate-x', 'fatal'), id: 'zzz-unknown' },
+    ]);
+    expect(result?.severity).toBe('fatal');
+  });
+
   // ── known-vulns priority depends on severity ───────────────────────────────
 
   it('known-vulns fatal ranks above deprecated-deps (fatal)', () => {
@@ -267,26 +295,33 @@ describe('pickCauseOfDeath – property tests', () => {
     );
   });
 
-  /** The result always has the minimum slot index among all findings. */
-  it('result always has the highest-priority (minimum) slot among all findings', () => {
-    // We replicate the slot logic here to verify the invariant
+  /** The result always has the best (minimum) severity rank among all findings. */
+  it('result always has the best severity among all findings', () => {
+    const SEVERITY_RANK: Record<string, number> = { fatal: 0, serious: 1, minor: 2 };
+
+    fc.assert(
+      fc.property(fc.array(findingArb, { minLength: 1 }), (findings) => {
+        const result = pickCauseOfDeath(findings) as AutopsyFinding;
+        const bestSevRank = Math.min(
+          ...findings.map((f) => SEVERITY_RANK[f.severity] ?? 3),
+        );
+        return (SEVERITY_RANK[result.severity] ?? 3) === bestSevRank;
+      }),
+    );
+  });
+
+  /** Within the winning severity tier, result has the minimum slot index. */
+  it('within the top severity tier, result has the minimum slot index', () => {
+    const SEVERITY_RANK: Record<string, number> = { fatal: 0, serious: 1, minor: 2 };
     const PRIORITY_SLOTS = [
-      'archived-repo',
-      'node-eol',
-      'known-vulns-critical',
-      'deprecated-deps',
-      'known-vulns-moderate',
-      'outdated-majors',
-      'missing-lockfile',
-      'dead-ci',
-      'missing-test-script',
-      'node-version-unknown',
+      'archived-repo', 'node-eol', 'known-vulns-critical', 'deprecated-deps',
+      'known-vulns-moderate', 'outdated-majors', 'missing-lockfile',
+      'dead-ci', 'missing-test-script', 'node-version-unknown',
     ];
 
     function slotOf(f: AutopsyFinding): number {
       if (f.id === 'known-vulns') {
-        const slot =
-          f.severity === 'fatal' ? 'known-vulns-critical' : 'known-vulns-moderate';
+        const slot = f.severity === 'fatal' ? 'known-vulns-critical' : 'known-vulns-moderate';
         const idx = PRIORITY_SLOTS.indexOf(slot);
         return idx === -1 ? PRIORITY_SLOTS.length : idx;
       }
@@ -296,15 +331,41 @@ describe('pickCauseOfDeath – property tests', () => {
 
     fc.assert(
       fc.property(fc.array(findingArb, { minLength: 1 }), (findings) => {
-        const result = pickCauseOfDeath(findings);
-        const resultSlot = slotOf(result as AutopsyFinding);
-        const minSlot = Math.min(...findings.map(slotOf));
-        return resultSlot === minSlot;
+        const result = pickCauseOfDeath(findings) as AutopsyFinding;
+        const bestSevRank = Math.min(
+          ...findings.map((f) => SEVERITY_RANK[f.severity] ?? 3),
+        );
+        // Among findings in the top severity tier, the result has the min slot
+        const topTier = findings.filter(
+          (f) => (SEVERITY_RANK[f.severity] ?? 3) === bestSevRank,
+        );
+        const minSlotInTier = Math.min(...topTier.map(slotOf));
+        return slotOf(result) === minSlotInTier;
       }),
     );
   });
 
-  /** The result severity is never worse than the best severity among same-slot findings. */
+  /** For any array where the highest-severity tier has exactly one finding, that finding is the result. */
+  it('when the top severity tier has exactly one finding, it is always the result', () => {
+    const SEVERITY_RANK: Record<string, number> = { fatal: 0, serious: 1, minor: 2 };
+
+    fc.assert(
+      fc.property(fc.array(findingArb, { minLength: 1 }), (findings) => {
+        const bestSevRank = Math.min(
+          ...findings.map((f) => SEVERITY_RANK[f.severity] ?? 3),
+        );
+        const topTier = findings.filter(
+          (f) => (SEVERITY_RANK[f.severity] ?? 3) === bestSevRank,
+        );
+        // Only verify when there is exactly one top-tier finding
+        if (topTier.length !== 1) return true;
+        const result = pickCauseOfDeath(findings);
+        return result === topTier[0];
+      }),
+    );
+  });
+
+  /** The result severity is never worse than the best severity among same-slot findings within the top tier. */
   it('result has the best severity among candidates at the winning slot', () => {
     const SEVERITY_RANK: Record<string, number> = { fatal: 0, serious: 1, minor: 2 };
     const PRIORITY_SLOTS = [
@@ -326,12 +387,18 @@ describe('pickCauseOfDeath – property tests', () => {
     fc.assert(
       fc.property(fc.array(findingArb, { minLength: 1 }), (findings) => {
         const result = pickCauseOfDeath(findings) as AutopsyFinding;
-        const winningSlot = slotOf(result);
-        const candidatesAtSlot = findings.filter((f) => slotOf(f) === winningSlot);
+        // Within the winning severity tier at the winning slot, result has the best severity
         const bestSevRank = Math.min(
+          ...findings.map((f) => SEVERITY_RANK[f.severity] ?? 3),
+        );
+        const winningSlot = slotOf(result);
+        const candidatesAtSlot = findings.filter(
+          (f) => slotOf(f) === winningSlot && (SEVERITY_RANK[f.severity] ?? 3) === bestSevRank,
+        );
+        const bestSevRankAtSlot = Math.min(
           ...candidatesAtSlot.map((f) => SEVERITY_RANK[f.severity] ?? 3),
         );
-        return (SEVERITY_RANK[result.severity] ?? 3) === bestSevRank;
+        return (SEVERITY_RANK[result.severity] ?? 3) === bestSevRankAtSlot;
       }),
     );
   });
