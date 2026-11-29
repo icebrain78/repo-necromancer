@@ -68,7 +68,7 @@ Generate a Kiro context pack (steering, resurrection spec, test-on-save hook) fr
   - Create `packages/core/tests/soul-restore/soul-restore-integration.test.ts`: use the Dead repo fixture from the autopsy feature; mock all network; `LLM_PROVIDER=none`; assert the pack contains all seven files, `tasks.md` includes one task per finding (including `node-eol` with acceptance criterion "npm install && npm test pass on Node 22"-style wording), and the zip round-trips
   - Add a route-handler level test (mocked fetch) asserting `/api/soul-restore` returns 200 with `{ files, zip }` and that a README-fetch failure still yields a valid pack with TODO placeholders
 
-- [ ] 11. Build and typecheck verification
+- [x] 11. Build and typecheck verification
   - Depends on: all
   - Run `pnpm --filter ./packages/core exec tsc --noEmit` and the full vitest suite for `packages/core` (all network mocked, `LLM_PROVIDER=none`)
   - Run `pnpm --filter ./apps/web exec next build` and confirm it passes
