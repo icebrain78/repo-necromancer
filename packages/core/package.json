@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./types": "./src/types.ts",
+    "./soul-restore/sanitize-path": "./src/soul-restore/sanitize-path.ts",
     "./detect-node": "./src/detect-node.ts",
     "./extract-node-version": "./src/extract-node-version.ts",
     "./resolve-lts-alias": "./src/resolve-lts-alias.ts",

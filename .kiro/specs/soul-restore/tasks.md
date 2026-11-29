@@ -10,7 +10,7 @@ Generate a Kiro context pack (steering, resurrection spec, test-on-save hook) fr
 
 ## Tasks
 
-- [ ] 1. Extend shared types with KiroPack types
+- [x] 1. Extend shared types with KiroPack types
   - Depends on: autopsy task 10 (AutopsyReport type)
   - Add `KiroFile`, `KiroPack`, `RepoTree`, `KiroPackInput` to `packages/core/src/types.ts` (see design.md for shapes)
   - Export all new types from the `packages/core` package entry point

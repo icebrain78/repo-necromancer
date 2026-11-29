@@ -4,6 +4,68 @@
  */
 
 // ---------------------------------------------------------------------------
+// Soul Restore types
+// ---------------------------------------------------------------------------
+
+/**
+ * A single file to be written inside the generated `.kiro/` pack.
+ * `path` is relative to the target repo root (e.g. `.kiro/steering/product.md`).
+ */
+export interface KiroFile {
+  path: string;
+  content: string;
+}
+
+/**
+ * The full set of files produced by `buildKiroPack`.
+ * Keys are the relative paths (e.g. `.kiro/steering/product.md`);
+ * values are the UTF-8 file contents.
+ */
+export type KiroPack = Map<string, string>;
+
+/**
+ * Top-level directory and file listing of a repository,
+ * obtained via the GitHub contents API.
+ */
+export interface RepoTree {
+  /** e.g. ["src", "test", "lib", "scripts"] */
+  topLevelDirs: string[];
+  /** e.g. ["package.json", "README.md", ".nvmrc"] */
+  topLevelFiles: string[];
+}
+
+/**
+ * All inputs required to generate a Kiro context pack for a dead repository.
+ * `generatedAt` is an ISO 8601 timestamp injected by the caller; the builders
+ * never read the clock themselves (REQ-S6.1).
+ */
+export interface KiroPackInput {
+  owner: string;
+  name: string;
+  report: AutopsyReport;
+  packageJson: {
+    name?: string;
+    description?: string;
+    keywords?: string[];
+    type?: 'module' | 'commonjs';
+    scripts?: Record<string, string>;
+    dependencies?: Record<string, string>;
+    devDependencies?: Record<string, string>;
+    engines?: Record<string, string>;
+  };
+  /** Raw README text; null when the file is absent or could not be fetched. */
+  readme: string | null;
+  tree: RepoTree;
+  /** Detected current Node.js major version; null when it cannot be determined. */
+  currentNodeMajor: number | null;
+  /** Target Node.js LTS major version string, e.g. "22" — resolved by the caller. */
+  targetNodeLts: string;
+  packageManager: 'npm' | 'yarn' | 'pnpm' | 'unknown';
+  /** ISO 8601 UTC timestamp injected by the route handler; never generated inside builders. */
+  generatedAt: string;
+}
+
+// ---------------------------------------------------------------------------
 // Autopsy types
 // ---------------------------------------------------------------------------
 
