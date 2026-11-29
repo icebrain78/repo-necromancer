@@ -11,6 +11,7 @@
     "./soul-restore/build-tech-steering": "./src/soul-restore/build-tech-steering.ts",
     "./soul-restore/build-structure-steering": "./src/soul-restore/build-structure-steering.ts",
     "./soul-restore/build-resurrection-spec": "./src/soul-restore/build-resurrection-spec.ts",
+    "./soul-restore/build-test-hook": "./src/soul-restore/build-test-hook.ts",
     "./detect-node": "./src/detect-node.ts",
     "./extract-node-version": "./src/extract-node-version.ts",
     "./resolve-lts-alias": "./src/resolve-lts-alias.ts",

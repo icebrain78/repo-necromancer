@@ -29,7 +29,7 @@ Generate a Kiro context pack (steering, resurrection spec, test-on-save hook) fr
   - Create `packages/core/src/soul-restore/build-resurrection-spec.ts` with `buildResurrectionSpec(input): { requirements, design, tasks }` — one REQ-R{n} per finding, fatal→serious→minor, alphabetical id within severity; acceptance-criterion mapping table from design.md; one `- [ ]` checkbox task per finding with criterion, evidence, fixHint
   - Create `packages/core/tests/soul-restore/build-resurrection-spec.test.ts` with fast-check property tests: every fatal/serious finding maps to exactly one task; every finding (any severity) appears in requirements; unknown finding ids still generate a task from title/evidence/fixHint; tasks ordered fatal first; tasks.md uses the checkbox format
 
-- [ ] 4. Test-on-save hook builder (core)
+- [x] 4. Test-on-save hook builder (core)
   - Depends on: 1
   - Create `packages/core/src/soul-restore/build-test-hook.ts` with `buildTestHook(input): KiroFile` producing `.kiro/hooks/test-on-save.json` matching the existing hook schema (version v1, hooks[] with name/trigger/description/matcher/action.command/timeout); command from `scripts.test` when real, else `npm test` fallback; matcher derived from TypeScript presence
   - Create `packages/core/tests/soul-restore/build-test-hook.test.ts` — unit tests for real command, npm placeholder fallback, TS vs JS matcher; property test: output always parses as JSON with the required schema fields
