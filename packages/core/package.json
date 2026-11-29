@@ -27,6 +27,7 @@
     "./autopsy/build-hygiene-findings": "./src/autopsy/build-hygiene-findings.ts",
     "./autopsy/pick-cause-of-death": "./src/autopsy/pick-cause-of-death.ts",
     "./autopsy/assemble-report": "./src/autopsy/assemble-report.ts",
+    "./resurrect": "./src/resurrect/index.ts",
     "./llm": "./llm/index.ts"
   },
   "scripts": {

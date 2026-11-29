@@ -10,7 +10,7 @@ Build the Resurrect feature: a worker (`apps/worker`) that clones a dead repo, r
 
 ## Tasks
 
-- [ ] 1. Extend shared types with Resurrect types
+- [x] 1. Extend shared types with Resurrect types
   - Depends on: soul-restore task 1 (KiroPack type)
   - Add `TestCounts`, `TestRunResult`, `FixKind`, `Fix`, `ResurrectionStatus`, `ResurrectionResult`, `ResurrectionStage`, `ResurrectionEvent` to `packages/core/src/types.ts` (see design.md for shapes)
   - Add `RepoCloner`, `SandboxRunner`, `PatchApplier`, `SandboxOpts` interfaces to `packages/core/src/types.ts`
