@@ -74,7 +74,7 @@ Generate a Kiro context pack (steering, resurrection spec, test-on-save hook) fr
   - Run `pnpm --filter ./apps/web exec next build` and confirm it passes
   - Fix any strict-mode or lint failures introduced by the feature
 
-- [ ] 12. Commit and update spec status
+- [x] 12. Commit and update spec status
   - Depends on: 11
   - Commit with message referencing the spec: `soul-restore: tasks 1-N - Kiro context pack generation`
   - Mark tasks complete in this file as each lands (imperative commit messages referencing the spec task, per structure conventions)
