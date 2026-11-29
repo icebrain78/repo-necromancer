@@ -10,6 +10,7 @@
     "./soul-restore/build-product-steering": "./src/soul-restore/build-product-steering.ts",
     "./soul-restore/build-tech-steering": "./src/soul-restore/build-tech-steering.ts",
     "./soul-restore/build-structure-steering": "./src/soul-restore/build-structure-steering.ts",
+    "./soul-restore/build-resurrection-spec": "./src/soul-restore/build-resurrection-spec.ts",
     "./detect-node": "./src/detect-node.ts",
     "./extract-node-version": "./src/extract-node-version.ts",
     "./resolve-lts-alias": "./src/resolve-lts-alias.ts",

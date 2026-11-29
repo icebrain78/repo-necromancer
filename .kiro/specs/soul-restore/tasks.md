@@ -24,7 +24,7 @@ Generate a Kiro context pack (steering, resurrection spec, test-on-save hook) fr
   - Create `packages/core/src/soul-restore/build-structure-steering.ts` with `buildStructureSteering(input): KiroFile` — top-level dirs with label map, top-level files, conventions from real devDependencies signals; no LLM
   - Create `packages/core/tests/soul-restore/build-product-steering.test.ts`, `build-tech-steering.test.ts`, `build-structure-steering.test.ts` — property tests: valid frontmatter on every output; content strings derived from input only; missing data renders TODO placeholders, never invented content
 
-- [ ] 3. Resurrection spec builder (core)
+- [x] 3. Resurrection spec builder (core)
   - Depends on: 1
   - Create `packages/core/src/soul-restore/build-resurrection-spec.ts` with `buildResurrectionSpec(input): { requirements, design, tasks }` — one REQ-R{n} per finding, fatal→serious→minor, alphabetical id within severity; acceptance-criterion mapping table from design.md; one `- [ ]` checkbox task per finding with criterion, evidence, fixHint
   - Create `packages/core/tests/soul-restore/build-resurrection-spec.test.ts` with fast-check property tests: every fatal/serious finding maps to exactly one task; every finding (any severity) appears in requirements; unknown finding ids still generate a task from title/evidence/fixHint; tasks ordered fatal first; tasks.md uses the checkbox format
