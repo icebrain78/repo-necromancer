@@ -6,6 +6,10 @@
   "exports": {
     "./types": "./src/types.ts",
     "./soul-restore/sanitize-path": "./src/soul-restore/sanitize-path.ts",
+    "./soul-restore/md-escape": "./src/soul-restore/md-escape.ts",
+    "./soul-restore/build-product-steering": "./src/soul-restore/build-product-steering.ts",
+    "./soul-restore/build-tech-steering": "./src/soul-restore/build-tech-steering.ts",
+    "./soul-restore/build-structure-steering": "./src/soul-restore/build-structure-steering.ts",
     "./detect-node": "./src/detect-node.ts",
     "./extract-node-version": "./src/extract-node-version.ts",
     "./resolve-lts-alias": "./src/resolve-lts-alias.ts",

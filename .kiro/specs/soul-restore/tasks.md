@@ -17,7 +17,7 @@ Generate a Kiro context pack (steering, resurrection spec, test-on-save hook) fr
   - Create `packages/core/src/soul-restore/sanitize-path.ts` with `sanitizePath(p): string` stripping `..` segments and enforcing the `.kiro/` prefix; throws `SanitizationError` on escape attempts
   - Create `packages/core/tests/soul-restore/sanitize-path.test.ts` with fast-check property tests: for any input string, output starts with `.kiro/` and contains no `..` segment
 
-- [ ] 2. Steering builders (core)
+- [x] 2. Steering builders (core)
   - Depends on: 1
   - Create `packages/core/src/soul-restore/build-product-steering.ts` with `buildProductSteering(input): KiroFile` returning path `.kiro/steering/product.md` with `---\ninclusion: always\n---` frontmatter and the deterministic `rawSummary` (README excerpt ≤ 400 chars, description, keywords; TODO placeholder when all absent)
   - Create `packages/core/src/soul-restore/build-tech-steering.ts` with `buildTechSteering(input): KiroFile` — current/target Node, package manager, module style, TypeScript presence, dependency table; no LLM
