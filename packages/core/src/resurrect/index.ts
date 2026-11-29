@@ -25,3 +25,7 @@ export { parseMocha } from './parse-mocha.js';
 export { parseTap } from './parse-tap.js';
 export { parseAva } from './parse-ava.js';
 export { parseTestOutput } from './parse-test-output.js';
+export { DEPRECATED_PKG_MAP } from './curated-map.js';
+export { planDeterministicFixes } from './deterministic-fixes.js';
+export { filterSecrets } from './secret-filter.js';
+export { computeStatus } from './status-from-runs.js';

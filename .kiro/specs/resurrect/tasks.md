@@ -27,7 +27,7 @@ Build the Resurrect feature: a worker (`apps/worker`) that clones a dead repo, r
     - Unit tests for each parser against representative sample strings for `juampi92/auto-updater` (mocha format), `kevva/brightness-cli` (ava/tap), and a no-match case
     - fast-check property test: for any string, `parseTestOutput` returns null or a `TestCounts` with non-negative integer `pass` and `fail`
 
-- [ ] 3. Deterministic fix planner and secret filter (core)
+- [x] 3. Deterministic fix planner and secret filter (core)
   - Depends on: 1
   - Create `packages/core/src/resurrect/curated-map.ts` with `DEPRECATED_PKG_MAP: Record<string, string>` initial entries: `node-sass→sass`, `request→node-fetch`, `crypt→bcrypt-ts`, `uuid` (for versions <4→`uuid`)
   - Create `packages/core/src/resurrect/deterministic-fixes.ts` with `planDeterministicFixes(report: AutopsyReport, pkgJson: Record<string, unknown>): Fix[]` returning an ordered array of `Fix` descriptors for the four fix steps from design.md (engines/.nvmrc, broken test script, curated swaps, major bumps)
