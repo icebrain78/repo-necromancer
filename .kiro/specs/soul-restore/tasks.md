@@ -53,7 +53,7 @@ Generate a Kiro context pack (steering, resurrection spec, test-on-save hook) fr
   - Extend `apps/web/lib/github.ts` with a tree/contents listing helper for the repo root
   - Handle all failure modes from the design error table (400 malformed, degraded inputs on GitHub failure, LLM fallback)
 
-- [ ] 8. Restore Soul UI components (web)
+- [x] 8. Restore Soul UI components (web)
   - Depends on: 1 (types only; parallel with 2-7)
   - Create `apps/web/components/RestoreSoulButton.tsx` ("use client"): "Restore Soul" button, loading state "Summoning context…", POSTs report to `/api/soul-restore`, renders `KiroPackPreview` on success, inline error "Soul escaped — try again" on failure, descriptive `aria-label`
   - Create `apps/web/components/KiroPackPreview.tsx` ("use client"): indented file tree grouped under `steering/`, `specs/resurrection/`, `hooks/`; expandable code preview per file (capped 20 lines); "Download .kiro pack (zip)" anchor built from a decoded base64 Blob with `download="{owner}-{name}-kiro-pack.zip"`
