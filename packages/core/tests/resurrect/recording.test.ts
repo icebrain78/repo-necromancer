@@ -7,7 +7,8 @@ import * as fc from 'fast-check';
 import { parseRecording, serializeRecording, type Recording } from '../../src/resurrect/recording.js';
 import type { ResurrectionEvent } from '../../src/types.js';
 
-const jsonValue = fc.jsonValue({ maxDepth: 3 }).filter((v) => !Object.is(v, -0));
+// JSON round-trip normalises nested -0 to 0 so deep equality is stable.
+const jsonValue = fc.jsonValue({ maxDepth: 3 }).map((v) => JSON.parse(JSON.stringify(v)) as unknown);
 const jsonRecord = fc.dictionary(fc.string(), jsonValue).map((d) => {
   // JSON.parse turns a "__proto__" key into an own property; drop it for a stable equality check.
   delete d['__proto__'];

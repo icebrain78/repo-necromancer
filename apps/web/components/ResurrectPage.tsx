@@ -8,7 +8,10 @@
 
 import { useEffect, useState } from 'react';
 import type { ResurrectionEvent, ResurrectionStage } from '@repo-necromancer/core/types';
-import { StageTimeline, type StageState } from './StageTimeline';
+import type { StageState } from '@repo-necromancer/core/ui/timeline';
+import { ResurrectionTimeline } from './ResurrectionTimeline';
+import { ZombieRising } from './ZombieRising';
+import { ReburiedAnimation } from './ReburiedAnimation';
 import { MessageLog } from './MessageLog';
 import { BeforeAfterPanel, isResultView, type ResultView } from './BeforeAfterPanel';
 
@@ -99,7 +102,7 @@ export function ResurrectPage({ repo, jobId }: ResurrectPageProps) {
   }, [repo, jobId]);
 
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 p-8 space-y-8">
+    <div className="min-h-screen text-stone-100 p-8 space-y-8">
       <header>
         <h1 className="text-3xl font-bold">Resurrecting {repo}</h1>
         <p className="text-stone-400 text-sm mt-1">
@@ -107,7 +110,32 @@ export function ResurrectPage({ repo, jobId }: ResurrectPageProps) {
         </p>
       </header>
 
-      <StageTimeline stages={stages} />
+      <ResurrectionTimeline stages={stages} />
+
+      {/* Status announcements for assistive tech (REQ-D3.8). */}
+      <p role="status" aria-live="polite" className="sr-only">
+        {result !== null
+          ? `${result.status}: ${result.stopReason}`
+          : finished
+            ? 'The ritual is over.'
+            : 'The ritual is underway.'}
+      </p>
+
+      {result?.status === 'resurrected' && (
+        <div className="flex items-center gap-4">
+          <ZombieRising />
+          <p className="text-green-300 font-serif text-xl">It lives!</p>
+        </div>
+      )}
+      {result?.status === 'reburied' && (
+        <div className="flex items-center gap-4">
+          <ReburiedAnimation />
+          <div>
+            <p className="text-red-300 font-serif text-xl">Reburied</p>
+            <p className="text-stone-300 text-sm">{result.stopReason}</p>
+          </div>
+        </div>
+      )}
 
       {connError && (
         <p role="alert" className="text-red-400 text-sm">

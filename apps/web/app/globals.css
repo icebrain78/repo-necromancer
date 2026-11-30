@@ -2,13 +2,113 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Smooth scrolling for the whole page */
+/* ------------------------------------------------------------------ */
+/* Palette. Every text/background pair is checked for WCAG AA by       */
+/* packages/core/tests/ui/palette.test.ts - keep values as plain hex.  */
+/* ------------------------------------------------------------------ */
+:root {
+  --rn-bg: #0b0a10;
+  --rn-surface: #1c1917;
+  --rn-surface-raised: #292524;
+  --rn-text: #f5f5f4;
+  --rn-text-muted: #d6d3d1;
+  --rn-accent: #c4b5fd;
+  --rn-danger: #fca5a5;
+  --rn-ok: #86efac;
+  --rn-warn: #fcd34d;
+  --rn-border: #8a837e;
+  --rn-paper: #e7dcc3;
+  --rn-ink: #1c1917;
+  --rn-ink-muted: #44403c;
+  --rn-stamp: #991b1b;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
-/* Default dark background to prevent flash of white */
+/* Moonlit graveyard: sky gradient, dim moon and silhouettes in one inline SVG. */
 body {
-  background-color: #0c0a09; /* stone-950 */
-  color: #f5f5f4; /* stone-100 */
+  background-color: var(--rn-bg);
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMax slice'><circle cx='1020' cy='110' r='60' fill='%23cfd3e6' opacity='.22'/><circle cx='1020' cy='110' r='90' fill='%23cfd3e6' opacity='.06'/><g fill='%23050408'><path d='M0 600V520q40-30 80 0t80 0 80 0V600z'/><rect x='120' y='470' width='46' height='70' rx='23'/><rect x='300' y='490' width='40' height='60' rx='20'/><rect x='520' y='480' width='50' height='70' rx='25'/><rect x='870' y='485' width='44' height='65' rx='22'/><rect x='1050' y='470' width='48' height='80' rx='24'/><path d='M0 560h1200V600H0z'/><path d='M700 560v-70m0 30l-24-24m24 10l22-30' stroke='%23050408' stroke-width='6' fill='none'/></g></svg>"),
+    linear-gradient(180deg, #0b0a10 0%, #16121f 60%, #1c1626 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: center bottom, center;
+  background-size: cover, cover;
+  background-attachment: fixed;
+  color: var(--rn-text);
+}
+
+/* Fog: two blurred radial-gradient layers drifting behind content. */
+.rn-fog-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.rn-fog {
+  position: absolute;
+  left: -50%;
+  width: 200%;
+  height: 40%;
+  filter: blur(40px);
+  opacity: 0.35;
+  background: radial-gradient(ellipse at center, #9ca3af 0%, transparent 65%);
+}
+.rn-fog-a { bottom: 5%; }
+.rn-fog-b { bottom: 25%; opacity: 0.2; animation-direction: reverse; }
+.rn-fog-drift { animation: rn-fog-drift 60s linear infinite; }
+
+/* Tombstone shape and engraved text. */
+.rn-tombstone {
+  background: linear-gradient(180deg, #3a3633 0%, var(--rn-surface-raised) 100%);
+  border: 2px solid var(--rn-border);
+  border-radius: 7rem 7rem 0.5rem 0.5rem / 4rem 4rem 0.5rem 0.5rem;
+}
+.rn-engraved {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.12), 0 -1px 0 rgba(0, 0, 0, 0.7);
+}
+
+/* Coroner's report. */
+.rn-paper {
+  background: var(--rn-paper);
+  color: var(--rn-ink);
+  border: 1px solid var(--rn-border);
+  border-radius: 0.25rem;
+}
+.rn-stamp {
+  color: var(--rn-stamp);
+  border: 2px solid var(--rn-stamp);
+  transform: rotate(-3deg);
+}
+
+/* Animation classes. Every class with an `animation` must be listed in the
+   reduced-motion block below (enforced by packages/core/tests/ui/reduced-motion.test.ts). */
+@keyframes rn-fog-drift { from { transform: translateX(0); } to { transform: translateX(25%); } }
+@keyframes rn-digging { 0%, 100% { transform: translateY(0) rotate(-15deg); } 50% { transform: translateY(6px) rotate(15deg); } }
+@keyframes rn-heartbeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1); } 45% { transform: scale(1.2); } }
+@keyframes rn-rise { 0% { transform: translateY(70px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+@keyframes rn-sink { 0% { transform: translateY(0); } 100% { transform: translateY(60px); } }
+@keyframes rn-soil-cover { 0% { transform: translateY(40px); } 100% { transform: translateY(0); } }
+
+.rn-digging { animation: rn-digging 0.8s ease-in-out infinite; }
+.rn-heartbeat { animation: rn-heartbeat 1.2s ease-in-out infinite; }
+.rn-zombie-rise { animation: rn-rise 2s ease-out 1 both; }
+.rn-tombstone-sink { animation: rn-sink 2.5s ease-in 1 both; }
+.rn-soil-cover { animation: rn-soil-cover 2.5s ease-in 1 both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rn-fog-drift,
+  .rn-digging,
+  .rn-heartbeat,
+  .rn-zombie-rise,
+  .rn-tombstone-sink,
+  .rn-soil-cover {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

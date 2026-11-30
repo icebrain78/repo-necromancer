@@ -27,7 +27,7 @@ export default async function Page({ searchParams }: PageProps) {
 
   if (!isValidRepo(repo) || !isValidJobId(jobId)) {
     return (
-      <div className="min-h-screen bg-stone-950 text-stone-100 p-8">
+      <div className="min-h-screen text-stone-100 p-8">
         <p role="alert" className="text-red-400">
           Invalid resurrection link: expected ?repo=owner/name.
         </p>

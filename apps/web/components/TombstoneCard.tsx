@@ -3,6 +3,7 @@
  *
  * Dead repos get a red glow, Undead get a green glow (design.md).
  * Unknown-species tombstones only show name, language, and badge (REQ-7.2).
+ * The card is tombstone-shaped (rounded arch top, engraved text; REQ-D3.2).
  * The card uses semantic <article> with aria-label (REQ-9.3).
  * Dead repos link their name to the autopsy page (REQ-A1.1).
  */
@@ -36,10 +37,10 @@ export function TombstoneCard({ card }: TombstoneCardProps) {
   return (
     <article
       aria-label={`${card.name} – ${card.status}`}
-      className="bg-stone-800 border border-stone-600 rounded-lg p-5 flex flex-col gap-2"
+      className="rn-tombstone px-6 pt-12 pb-5 flex flex-col items-center text-center gap-2"
       style={glowStyle(card)}
     >
-      <h2 className="font-serif text-stone-100 text-lg font-semibold">
+      <h2 className="rn-engraved font-serif text-stone-100 text-lg font-semibold break-all">
         {autopsyHref !== null ? (
           <Link
             href={autopsyHref}
@@ -59,24 +60,24 @@ export function TombstoneCard({ card }: TombstoneCardProps) {
         )}
       </h2>
 
-      <p className="text-stone-400 text-sm">
+      <p className="text-stone-300 text-sm">
         {card.language ?? 'Unknown language'}
       </p>
 
       {card.status !== 'UnknownSpecies' && (
         <>
-          <p className="text-stone-400 text-sm font-mono">
+          <p className="text-stone-300 text-sm font-mono">
             {card.status === 'Dead' ? 'Died: ' : 'Last seen: '}
             <time dateTime={card.pushedAt}>{formatDate(card.pushedAt)}</time>
           </p>
 
-          <p className="text-stone-400 text-sm">
+          <p className="text-stone-300 text-sm">
             {card.deprecatedDepCount === null
               ? 'deps unknown'
               : `${card.deprecatedDepCount} deprecated dep${card.deprecatedDepCount === 1 ? '' : 's'}`}
           </p>
 
-          <p className="text-stone-400 text-sm font-mono">
+          <p className="text-stone-300 text-sm font-mono">
             {card.nodeVersion === null
               ? 'runtime unknown'
               : card.nodeVersionEol === true

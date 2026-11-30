@@ -116,7 +116,7 @@ function settledValue<T>(result: PromiseSettledResult<T>, fallback: T): T {
 
 function ErrorState({ message }: { message: string }) {
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 flex items-center justify-center p-8">
+    <div className="min-h-screen text-stone-100 flex items-center justify-center p-8">
       <p className="text-red-400 max-w-lg text-center">{message}</p>
     </div>
   );
@@ -296,7 +296,7 @@ export default async function AutopsyPage({ searchParams }: PageProps) {
   const minorFindings = allFindings.filter((f) => f.severity === 'minor');
 
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 p-8">
+    <div className="min-h-screen text-stone-100 p-8">
       <AutopsyHeader report={report} />
 
       {truncatedDepCount > 0 && (
@@ -306,9 +306,17 @@ export default async function AutopsyPage({ searchParams }: PageProps) {
       )}
 
       <main>
-        <FindingsGroup severity="fatal" findings={fatalFindings} />
-        <FindingsGroup severity="serious" findings={seriousFindings} />
-        <FindingsGroup severity="minor" findings={minorFindings} />
+        <FindingsGroup severity="fatal" findings={fatalFindings} startIndex={0} />
+        <FindingsGroup
+          severity="serious"
+          findings={seriousFindings}
+          startIndex={fatalFindings.length}
+        />
+        <FindingsGroup
+          severity="minor"
+          findings={minorFindings}
+          startIndex={fatalFindings.length + seriousFindings.length}
+        />
 
         {allFindings.length === 0 && (
           <p className="text-stone-400">No issues found — this repository may still have a pulse.</p>

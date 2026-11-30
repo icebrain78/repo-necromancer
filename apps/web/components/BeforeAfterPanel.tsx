@@ -13,6 +13,7 @@ import type {
   ResurrectionStatus,
   TestRunResult,
 } from '@repo-necromancer/core/types';
+import { formatBeforeAfter } from '@repo-necromancer/core/ui/before-after';
 import { zipPack } from '@repo-necromancer/core/soul-restore/zip-pack';
 
 /** JSON form of ResurrectionResult: `kiroPack` is a path -> content object. */
@@ -135,6 +136,10 @@ export function BeforeAfterPanel({ result }: { result: ResultView }) {
         <span className={`px-3 py-1 rounded border font-semibold ${badge.cls}`}>{badge.label}</span>
         <span className="text-stone-400 text-sm">{result.stopReason}</span>
       </div>
+
+      <p className="text-lg font-mono" data-testid="before-after-summary">
+        {formatBeforeAfter(result.baseline.counts, result.final.counts)}
+      </p>
 
       <table className="text-sm border border-stone-800">
         <thead>

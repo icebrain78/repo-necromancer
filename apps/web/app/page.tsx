@@ -9,7 +9,7 @@ import { GraveyardInput } from '../components/GraveyardInput';
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-stone-950 flex flex-col items-center justify-center p-8 gap-8">
+    <main className="min-h-screen flex flex-col items-center justify-center p-8 gap-8">
       <div className="text-center space-y-3">
         <h1 className="font-serif text-5xl text-stone-100 tracking-tight">
           Repo Necromancer

@@ -8,6 +8,7 @@
 
 import type { Metadata } from 'next';
 import './globals.css';
+import { FogLayer } from '../components/FogLayer';
 
 export const metadata: Metadata = {
   title: 'Repo Necromancer',
@@ -22,7 +23,8 @@ interface RootLayoutProps {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-stone-950 text-stone-100 font-sans antialiased">
+      <body className="min-h-screen text-stone-100 font-sans antialiased">
+        <FogLayer />
         {children}
       </body>
     </html>

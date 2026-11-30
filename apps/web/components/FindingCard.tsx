@@ -10,14 +10,19 @@ import type { AutopsyFinding } from '@repo-necromancer/core/types';
 
 interface FindingCardProps {
   finding: AutopsyFinding;
+  /** 1-based finding number shown in the coroner's report. */
+  number: number;
 }
 
-export function FindingCard({ finding }: FindingCardProps) {
+export function FindingCard({ finding, number }: FindingCardProps) {
   return (
-    <article className="bg-stone-800 border border-stone-700 rounded p-4 space-y-1">
-      <p className="font-semibold text-stone-100">{finding.title}</p>
-      <p className="font-mono text-sm text-stone-300 break-words">{finding.evidence}</p>
-      <p className="text-sm text-stone-400">Fix: {finding.fixHint}</p>
+    <article className="rn-paper p-4 space-y-1">
+      <p className="font-semibold">
+        <span className="font-mono mr-2">{number}.</span>
+        {finding.title}
+      </p>
+      <p className="font-mono text-sm break-words">{finding.evidence}</p>
+      <p className="text-sm" style={{ color: 'var(--rn-ink-muted)' }}>Fix: {finding.fixHint}</p>
     </article>
   );
 }

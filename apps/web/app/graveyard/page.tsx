@@ -212,7 +212,7 @@ export default async function GraveyardPage({ searchParams }: PageProps) {
 
   if (!q || q.trim() === '') {
     return (
-      <div className="min-h-screen bg-stone-950 text-stone-100 flex items-center justify-center p-8">
+      <div className="min-h-screen text-stone-100 flex items-center justify-center p-8">
         <p className="text-stone-400">Enter a GitHub username or repo URL to begin.</p>
       </div>
     );
@@ -222,7 +222,7 @@ export default async function GraveyardPage({ searchParams }: PageProps) {
 
   if (parsed.kind === 'invalid') {
     return (
-      <div className="min-h-screen bg-stone-950 text-stone-100 flex items-center justify-center p-8">
+      <div className="min-h-screen text-stone-100 flex items-center justify-center p-8">
         <p className="text-red-500">
           Invalid input. Enter a GitHub username or a full GitHub repo URL.
         </p>
@@ -275,13 +275,13 @@ export default async function GraveyardPage({ searchParams }: PageProps) {
     }
     if (err instanceof NotFoundError) {
       return (
-        <div className="min-h-screen bg-stone-950 text-stone-100 flex items-center justify-center p-8">
+        <div className="min-h-screen text-stone-100 flex items-center justify-center p-8">
           <p className="text-stone-400">No soul found at that address.</p>
         </div>
       );
     }
     return (
-      <div className="min-h-screen bg-stone-950 text-stone-100 flex items-center justify-center p-8">
+      <div className="min-h-screen text-stone-100 flex items-center justify-center p-8">
         <p className="text-stone-400">Something stirred in the dark… please try again.</p>
       </div>
     );
@@ -289,7 +289,7 @@ export default async function GraveyardPage({ searchParams }: PageProps) {
 
   if (rawRepos.length === 0) {
     return (
-      <div className="min-h-screen bg-stone-950 text-stone-100 flex items-center justify-center p-8">
+      <div className="min-h-screen text-stone-100 flex items-center justify-center p-8">
         <p className="text-stone-400">No repositories found.</p>
       </div>
     );
@@ -374,7 +374,7 @@ export default async function GraveyardPage({ searchParams }: PageProps) {
   // -------------------------------------------------------------------------
 
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 p-8">
+    <div className="min-h-screen text-stone-100 p-8">
       <header className="mb-8">
         <h1 className="font-serif text-3xl text-stone-100">The Graveyard</h1>
         <p className="text-stone-400 mt-1">

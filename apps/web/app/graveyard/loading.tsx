@@ -8,7 +8,7 @@
 
 export default function GraveyardLoading() {
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100 p-8">
+    <div className="min-h-screen text-stone-100 p-8">
       <header className="mb-8">
         <div className="h-9 w-48 bg-stone-800 rounded animate-pulse" />
         <div className="h-4 w-32 bg-stone-800 rounded animate-pulse mt-2" />

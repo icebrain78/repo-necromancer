@@ -28,7 +28,7 @@ Make the existing features demo-ready within three days. Tasks are ordered by de
   - Create worker tests with a temp `REPLAY_DIR` and fake runner: resurrected writes; other statuses do not; write failure does not fail the job
   - Verify: Vitest, `tsc --noEmit` (core, worker, web), `next build`
 
-- [ ] 3. Halloween UI (REQ-D3)
+- [x] 3. Halloween UI (REQ-D3)
   - Depends on: 1
   - Define the palette as CSS variables in `globals.css`; add fog layer, moonlit graveyard SVG background and the single `prefers-reduced-motion` block
   - Create `FogLayer.tsx`, `ResurrectionTimeline.tsx` (dig -> heartbeat -> rising), `ZombieRising.tsx`, `ReburiedAnimation.tsx`

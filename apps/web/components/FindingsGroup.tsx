@@ -13,6 +13,8 @@ import { FindingCard } from './FindingCard';
 interface FindingsGroupProps {
   severity: FindingSeverity;
   findings: AutopsyFinding[];
+  /** Number of findings listed before this group (for continuous numbering). */
+  startIndex?: number;
 }
 
 const SEVERITY_LABEL: Record<FindingSeverity, string> = {
@@ -22,12 +24,12 @@ const SEVERITY_LABEL: Record<FindingSeverity, string> = {
 };
 
 const SEVERITY_COLOR: Record<FindingSeverity, string> = {
-  fatal: 'text-red-400',
-  serious: 'text-orange-400',
-  minor: 'text-yellow-400',
+  fatal: 'text-red-300',
+  serious: 'text-orange-300',
+  minor: 'text-yellow-300',
 };
 
-export function FindingsGroup({ severity, findings }: FindingsGroupProps) {
+export function FindingsGroup({ severity, findings, startIndex = 0 }: FindingsGroupProps) {
   if (findings.length === 0) return null;
 
   const color = SEVERITY_COLOR[severity];
@@ -45,8 +47,8 @@ export function FindingsGroup({ severity, findings }: FindingsGroupProps) {
       </h2>
 
       <div className="space-y-3">
-        {findings.map((finding) => (
-          <FindingCard key={finding.id} finding={finding} />
+        {findings.map((finding, i) => (
+          <FindingCard key={finding.id} finding={finding} number={startIndex + i + 1} />
         ))}
       </div>
     </section>
