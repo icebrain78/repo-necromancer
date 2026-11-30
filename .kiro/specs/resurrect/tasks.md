@@ -59,7 +59,7 @@ Build the Resurrect feature: a worker (`apps/worker`) that clones a dead repo, r
   - Update `packages/core/llm/index.ts` to export `generateFixDiff` with provider dispatch and fallback to empty string on error
   - Create `packages/core/tests/llm/generate-fix-diff.test.ts` with `LLM_PROVIDER=none`: output equals `""`; all network mocked; no other provider is called
 
-- [ ] 6. Worker job runner and stages (`apps/worker`)
+- [x] 6. Worker job runner and stages (`apps/worker`)
   - Depends on: 2, 3, 4, 5
   - Scaffold `apps/worker/` as a TypeScript Node.js package (add to pnpm workspace, `tsconfig.json` strict mode, Vitest config)
   - Create `apps/worker/src/docker/sandbox-runner.ts` implementing `SandboxRunner` with the Docker limits from design.md (`node:22-slim`, memory `1g`, cpus `2`, timeout `300 000 ms`, bind mount of work dir only, `--rm`)
