@@ -69,7 +69,7 @@ Build the Resurrect feature: a worker (`apps/worker`) that clones a dead repo, r
   - Create `apps/worker/src/stages/clone-stage.ts`, `baseline-stage.ts`, `upgrade-stage.ts`, `fix-loop-stage.ts`, `result-stage.ts` each accepting injected `RepoCloner`/`SandboxRunner`/`PatchApplier` and an `emit` callback
   - Create `apps/worker/src/job-runner.ts` with `runJob(opts: JobOpts, deps: JobDeps): AsyncIterable<ResurrectionEvent>` orchestrating the five stages in order, cleaning up the work dir on completion
 
-- [ ] 7. Worker HTTP server and replay (`apps/worker`)
+- [x] 7. Worker HTTP server and replay (`apps/worker`)
   - Depends on: 6
   - Create `apps/worker/src/replay.ts` using `replayWithTiming` from core: reads `fixtures/replays/<owner>-<name>.jsonl`, emits events; falls back to live run when no file found
   - Create `apps/worker/src/index.ts`: HTTP server (Node `http` or `fastify`) with:
