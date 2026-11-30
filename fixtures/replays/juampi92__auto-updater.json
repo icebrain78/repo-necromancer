@@ -1,74 +1,74 @@
 {
   "repo": "juampi92/auto-updater",
-  "recordedAt": "2026-11-30T02:14:53.001Z",
+  "recordedAt": "2026-11-30T03:33:28.933Z",
   "events": [
     {
-      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "jobId": "964f5665-9312-48f6-b6eb-38af63aacd26",
       "repo": "juampi92/auto-updater",
       "stage": "clone",
       "message": "Digging up juampi92/auto-updater...",
-      "timestamp": "2026-11-30T02:14:42.035Z",
+      "timestamp": "2026-11-30T03:33:18.321Z",
       "data": {
         "state": "start"
       }
     },
     {
-      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "jobId": "964f5665-9312-48f6-b6eb-38af63aacd26",
       "repo": "juampi92/auto-updater",
       "stage": "clone",
       "message": "Cloned juampi92/auto-updater.",
-      "timestamp": "2026-11-30T02:14:42.738Z",
+      "timestamp": "2026-11-30T03:33:18.996Z",
       "data": {
         "state": "done"
       }
     },
     {
-      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "jobId": "964f5665-9312-48f6-b6eb-38af63aacd26",
       "repo": "juampi92/auto-updater",
       "stage": "baseline",
       "message": "Checking for a pulse: npm install && npm test...",
-      "timestamp": "2026-11-30T02:14:42.738Z",
+      "timestamp": "2026-11-30T03:33:18.996Z",
       "data": {
         "state": "start"
       }
     },
     {
-      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "jobId": "964f5665-9312-48f6-b6eb-38af63aacd26",
       "repo": "juampi92/auto-updater",
       "stage": "baseline",
       "message": "Baseline: 19 passing, 2 failing (exit 2).",
-      "timestamp": "2026-11-30T02:14:47.515Z",
+      "timestamp": "2026-11-30T03:33:23.709Z",
       "data": {
         "state": "done",
         "run": {
           "exitCode": 2,
-          "durationMs": 4776,
+          "durationMs": 4712,
           "counts": {
             "pass": 19,
             "fail": 2
           },
-          "outputTail": "npm warn deprecated to-iso-string@0.0.2: to-iso-string has been deprecated, use @segment/to-iso-string instead.\nnpm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\nnpm warn deprecated mkdirp@0.5.1: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated mkdirp@0.3.0: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated jade@0.26.3: Jade has been renamed to pug, please install the latest version of pug instead of jade\n\nadded 26 packages, and audited 27 packages in 3s\n\n10 vulnerabilities (1 moderate, 5 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (247ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    1) should have the file\n\r    2) should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  19 passing (766ms)\n  2 failing\n\n  1) Fire Commands: Extract should have the file:\n\n      AssertionError: expected false to be true\n      + expected - actual\n\n      -false\n      +true\n      \n      at Assertion.fail (node_modules/should/lib/assertion.js:180:17)\n      at prop.value (node_modules/should/lib/assertion.js:65:17)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:61:42)\n      at process.processImmediate (node:internal/timers:484:21)\n\n  2) Fire Commands: Extract should remove the update file:\n     Error: ENOENT: no such file or directory, unlink 'test/assets/updatedfile.js'\n      at Object.unlinkSync (node:fs:1948:11)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:65:8)\n      at process.processImmediate (node:internal/timers:484:21)\n\n\n\n"
+          "outputTail": "npm warn deprecated to-iso-string@0.0.2: to-iso-string has been deprecated, use @segment/to-iso-string instead.\nnpm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\nnpm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated mkdirp@0.5.1: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated mkdirp@0.3.0: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated jade@0.26.3: Jade has been renamed to pug, please install the latest version of pug instead of jade\n\nadded 26 packages, and audited 27 packages in 3s\n\n10 vulnerabilities (1 moderate, 5 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (301ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    1) should have the file\n\r    2) should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  19 passing (806ms)\n  2 failing\n\n  1) Fire Commands: Extract should have the file:\n\n      AssertionError: expected false to be true\n      + expected - actual\n\n      -false\n      +true\n      \n      at Assertion.fail (node_modules/should/lib/assertion.js:180:17)\n      at prop.value (node_modules/should/lib/assertion.js:65:17)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:61:42)\n      at process.processImmediate (node:internal/timers:484:21)\n\n  2) Fire Commands: Extract should remove the update file:\n     Error: ENOENT: no such file or directory, unlink 'test/assets/updatedfile.js'\n      at Object.unlinkSync (node:fs:1948:11)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:65:8)\n      at process.processImmediate (node:internal/timers:484:21)\n\n\n\n"
         },
         "green": false
       }
     },
     {
-      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "jobId": "964f5665-9312-48f6-b6eb-38af63aacd26",
       "repo": "juampi92/auto-updater",
       "stage": "upgrade",
       "message": "Applying up to 4 deterministic fix(es)...",
-      "timestamp": "2026-11-30T02:14:47.529Z",
+      "timestamp": "2026-11-30T03:33:23.726Z",
       "data": {
         "state": "start",
         "planned": 4
       }
     },
     {
-      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "jobId": "964f5665-9312-48f6-b6eb-38af63aacd26",
       "repo": "juampi92/auto-updater",
       "stage": "upgrade",
       "message": "Applied: Add engines.node >=22 and .nvmrc targeting Node 22 LTS",
-      "timestamp": "2026-11-30T02:14:47.543Z",
+      "timestamp": "2026-11-30T03:33:23.739Z",
       "data": {
         "state": "progress",
         "fix": {
@@ -83,31 +83,31 @@
       }
     },
     {
-      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "jobId": "964f5665-9312-48f6-b6eb-38af63aacd26",
       "repo": "juampi92/auto-updater",
       "stage": "upgrade",
       "message": "Still red after this fix.",
-      "timestamp": "2026-11-30T02:14:49.673Z",
+      "timestamp": "2026-11-30T03:33:25.959Z",
       "data": {
         "state": "progress",
         "run": {
           "exitCode": 2,
-          "durationMs": 2125,
+          "durationMs": 2214,
           "counts": {
             "pass": 19,
             "fail": 2
           },
-          "outputTail": "\nup to date, audited 27 packages in 823ms\n\n10 vulnerabilities (1 moderate, 5 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (207ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    1) should have the file\n\r    2) should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  19 passing (286ms)\n  2 failing\n\n  1) Fire Commands: Extract should have the file:\n\n      AssertionError: expected false to be true\n      + expected - actual\n\n      -false\n      +true\n      \n      at Assertion.fail (node_modules/should/lib/assertion.js:180:17)\n      at prop.value (node_modules/should/lib/assertion.js:65:17)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:61:42)\n      at process.processImmediate (node:internal/timers:484:21)\n\n  2) Fire Commands: Extract should remove the update file:\n     Error: ENOENT: no such file or directory, unlink 'test/assets/updatedfile.js'\n      at Object.unlinkSync (node:fs:1948:11)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:65:8)\n      at process.processImmediate (node:internal/timers:484:21)\n\n\n\n"
+          "outputTail": "\nup to date, audited 27 packages in 801ms\n\n10 vulnerabilities (1 moderate, 5 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (222ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    1) should have the file\n\r    2) should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  19 passing (306ms)\n  2 failing\n\n  1) Fire Commands: Extract should have the file:\n\n      AssertionError: expected false to be true\n      + expected - actual\n\n      -false\n      +true\n      \n      at Assertion.fail (node_modules/should/lib/assertion.js:180:17)\n      at prop.value (node_modules/should/lib/assertion.js:65:17)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:61:42)\n      at process.processImmediate (node:internal/timers:484:21)\n\n  2) Fire Commands: Extract should remove the update file:\n     Error: ENOENT: no such file or directory, unlink 'test/assets/updatedfile.js'\n      at Object.unlinkSync (node:fs:1948:11)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:65:8)\n      at process.processImmediate (node:internal/timers:484:21)\n\n\n\n"
         },
         "green": false
       }
     },
     {
-      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "jobId": "964f5665-9312-48f6-b6eb-38af63aacd26",
       "repo": "juampi92/auto-updater",
       "stage": "upgrade",
       "message": "Applied: Bump 'adm-zip' to latest version 0.6.1",
-      "timestamp": "2026-11-30T02:14:49.687Z",
+      "timestamp": "2026-11-30T03:33:25.973Z",
       "data": {
         "state": "progress",
         "fix": {
@@ -121,31 +121,31 @@
       }
     },
     {
-      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "jobId": "964f5665-9312-48f6-b6eb-38af63aacd26",
       "repo": "juampi92/auto-updater",
       "stage": "upgrade",
       "message": "Green after this fix.",
-      "timestamp": "2026-11-30T02:14:52.211Z",
+      "timestamp": "2026-11-30T03:33:28.163Z",
       "data": {
         "state": "progress",
         "run": {
           "exitCode": 0,
-          "durationMs": 2519,
+          "durationMs": 2185,
           "counts": {
             "pass": 21,
             "fail": 0
           },
-          "outputTail": "\nchanged 1 package, and audited 27 packages in 1s\n\n9 vulnerabilities (1 moderate, 4 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (203ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    ✓ should have the file\n\r    ✓ should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  21 passing (295ms)\n\n"
+          "outputTail": "\nchanged 1 package, and audited 27 packages in 826ms\n\n9 vulnerabilities (1 moderate, 4 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (214ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    ✓ should have the file\n\r    ✓ should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  21 passing (321ms)\n\n"
         },
         "green": true
       }
     },
     {
-      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "jobId": "964f5665-9312-48f6-b6eb-38af63aacd26",
       "repo": "juampi92/auto-updater",
       "stage": "upgrade",
       "message": "Deterministic fixes brought the build back.",
-      "timestamp": "2026-11-30T02:14:52.211Z",
+      "timestamp": "2026-11-30T03:33:28.163Z",
       "data": {
         "state": "done",
         "green": true,
@@ -153,21 +153,21 @@
       }
     },
     {
-      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "jobId": "964f5665-9312-48f6-b6eb-38af63aacd26",
       "repo": "juampi92/auto-updater",
       "stage": "result",
       "message": "Assembling the autopsy of the resurrection...",
-      "timestamp": "2026-11-30T02:14:52.211Z",
+      "timestamp": "2026-11-30T03:33:28.163Z",
       "data": {
         "state": "start"
       }
     },
     {
-      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "jobId": "964f5665-9312-48f6-b6eb-38af63aacd26",
       "repo": "juampi92/auto-updater",
       "stage": "result",
       "message": "It lives! green after deterministic fixes",
-      "timestamp": "2026-11-30T02:14:52.974Z",
+      "timestamp": "2026-11-30T03:33:28.899Z",
       "data": {
         "state": "done",
         "result": {
@@ -176,21 +176,21 @@
           "stopReason": "green after deterministic fixes",
           "baseline": {
             "exitCode": 2,
-            "durationMs": 4776,
+            "durationMs": 4712,
             "counts": {
               "pass": 19,
               "fail": 2
             },
-            "outputTail": "npm warn deprecated to-iso-string@0.0.2: to-iso-string has been deprecated, use @segment/to-iso-string instead.\nnpm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\nnpm warn deprecated mkdirp@0.5.1: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated mkdirp@0.3.0: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated jade@0.26.3: Jade has been renamed to pug, please install the latest version of pug instead of jade\n\nadded 26 packages, and audited 27 packages in 3s\n\n10 vulnerabilities (1 moderate, 5 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (247ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    1) should have the file\n\r    2) should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  19 passing (766ms)\n  2 failing\n\n  1) Fire Commands: Extract should have the file:\n\n      AssertionError: expected false to be true\n      + expected - actual\n\n      -false\n      +true\n      \n      at Assertion.fail (node_modules/should/lib/assertion.js:180:17)\n      at prop.value (node_modules/should/lib/assertion.js:65:17)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:61:42)\n      at process.processImmediate (node:internal/timers:484:21)\n\n  2) Fire Commands: Extract should remove the update file:\n     Error: ENOENT: no such file or directory, unlink 'test/assets/updatedfile.js'\n      at Object.unlinkSync (node:fs:1948:11)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:65:8)\n      at process.processImmediate (node:internal/timers:484:21)\n\n\n\n"
+            "outputTail": "npm warn deprecated to-iso-string@0.0.2: to-iso-string has been deprecated, use @segment/to-iso-string instead.\nnpm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\nnpm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated mkdirp@0.5.1: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated mkdirp@0.3.0: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated jade@0.26.3: Jade has been renamed to pug, please install the latest version of pug instead of jade\n\nadded 26 packages, and audited 27 packages in 3s\n\n10 vulnerabilities (1 moderate, 5 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (301ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    1) should have the file\n\r    2) should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  19 passing (806ms)\n  2 failing\n\n  1) Fire Commands: Extract should have the file:\n\n      AssertionError: expected false to be true\n      + expected - actual\n\n      -false\n      +true\n      \n      at Assertion.fail (node_modules/should/lib/assertion.js:180:17)\n      at prop.value (node_modules/should/lib/assertion.js:65:17)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:61:42)\n      at process.processImmediate (node:internal/timers:484:21)\n\n  2) Fire Commands: Extract should remove the update file:\n     Error: ENOENT: no such file or directory, unlink 'test/assets/updatedfile.js'\n      at Object.unlinkSync (node:fs:1948:11)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:65:8)\n      at process.processImmediate (node:internal/timers:484:21)\n\n\n\n"
           },
           "final": {
             "exitCode": 0,
-            "durationMs": 2519,
+            "durationMs": 2185,
             "counts": {
               "pass": 21,
               "fail": 0
             },
-            "outputTail": "\nchanged 1 package, and audited 27 packages in 1s\n\n9 vulnerabilities (1 moderate, 4 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (203ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    ✓ should have the file\n\r    ✓ should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  21 passing (295ms)\n\n"
+            "outputTail": "\nchanged 1 package, and audited 27 packages in 826ms\n\n9 vulnerabilities (1 moderate, 4 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (214ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    ✓ should have the file\n\r    ✓ should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  21 passing (321ms)\n\n"
           },
           "fixes": [
             {
@@ -233,21 +233,21 @@
     "stopReason": "green after deterministic fixes",
     "baseline": {
       "exitCode": 2,
-      "durationMs": 4776,
+      "durationMs": 4712,
       "counts": {
         "pass": 19,
         "fail": 2
       },
-      "outputTail": "npm warn deprecated to-iso-string@0.0.2: to-iso-string has been deprecated, use @segment/to-iso-string instead.\nnpm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\nnpm warn deprecated mkdirp@0.5.1: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated mkdirp@0.3.0: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated jade@0.26.3: Jade has been renamed to pug, please install the latest version of pug instead of jade\n\nadded 26 packages, and audited 27 packages in 3s\n\n10 vulnerabilities (1 moderate, 5 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (247ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    1) should have the file\n\r    2) should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  19 passing (766ms)\n  2 failing\n\n  1) Fire Commands: Extract should have the file:\n\n      AssertionError: expected false to be true\n      + expected - actual\n\n      -false\n      +true\n      \n      at Assertion.fail (node_modules/should/lib/assertion.js:180:17)\n      at prop.value (node_modules/should/lib/assertion.js:65:17)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:61:42)\n      at process.processImmediate (node:internal/timers:484:21)\n\n  2) Fire Commands: Extract should remove the update file:\n     Error: ENOENT: no such file or directory, unlink 'test/assets/updatedfile.js'\n      at Object.unlinkSync (node:fs:1948:11)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:65:8)\n      at process.processImmediate (node:internal/timers:484:21)\n\n\n\n"
+      "outputTail": "npm warn deprecated to-iso-string@0.0.2: to-iso-string has been deprecated, use @segment/to-iso-string instead.\nnpm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\nnpm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated mkdirp@0.5.1: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated mkdirp@0.3.0: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated jade@0.26.3: Jade has been renamed to pug, please install the latest version of pug instead of jade\n\nadded 26 packages, and audited 27 packages in 3s\n\n10 vulnerabilities (1 moderate, 5 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (301ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    1) should have the file\n\r    2) should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  19 passing (806ms)\n  2 failing\n\n  1) Fire Commands: Extract should have the file:\n\n      AssertionError: expected false to be true\n      + expected - actual\n\n      -false\n      +true\n      \n      at Assertion.fail (node_modules/should/lib/assertion.js:180:17)\n      at prop.value (node_modules/should/lib/assertion.js:65:17)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:61:42)\n      at process.processImmediate (node:internal/timers:484:21)\n\n  2) Fire Commands: Extract should remove the update file:\n     Error: ENOENT: no such file or directory, unlink 'test/assets/updatedfile.js'\n      at Object.unlinkSync (node:fs:1948:11)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:65:8)\n      at process.processImmediate (node:internal/timers:484:21)\n\n\n\n"
     },
     "final": {
       "exitCode": 0,
-      "durationMs": 2519,
+      "durationMs": 2185,
       "counts": {
         "pass": 21,
         "fail": 0
       },
-      "outputTail": "\nchanged 1 package, and audited 27 packages in 1s\n\n9 vulnerabilities (1 moderate, 4 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (203ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    ✓ should have the file\n\r    ✓ should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  21 passing (295ms)\n\n"
+      "outputTail": "\nchanged 1 package, and audited 27 packages in 826ms\n\n9 vulnerabilities (1 moderate, 4 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (214ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    ✓ should have the file\n\r    ✓ should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  21 passing (321ms)\n\n"
     },
     "fixes": [
       {

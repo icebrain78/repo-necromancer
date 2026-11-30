@@ -22,7 +22,8 @@ export default async function Page({ searchParams }: PageProps) {
   const jobId = first(sp.jobId);
 
   if (isValidRepo(repo) && jobId === undefined) {
-    return <ResurrectLauncher repo={repo} replay={first(sp.replay) === '1'} />;
+    const replay = first(sp.replay) === '1';
+    return <ResurrectLauncher key={`${repo}|${replay ? 'replay' : 'live'}`} repo={repo} replay={replay} />;
   }
 
   if (!isValidRepo(repo) || !isValidJobId(jobId)) {

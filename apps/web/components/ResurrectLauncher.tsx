@@ -57,14 +57,21 @@ async function postStart(payload: Record<string, unknown>): Promise<StartResult>
 
 export function ResurrectLauncher({ repo, replay = false }: { repo: string; replay?: boolean }) {
   const [result, setResult] = useState<StartResult | null>(null);
-  // The ref keeps a single start per mount even under React StrictMode's
+  // The ref keeps a single start per repo+mode even under React StrictMode's
   // double-invoked effects (the stored report is consumed on the first read).
-  const started = useRef<Promise<StartResult> | null>(null);
+  // It is keyed so that client-side navigation from a live-mode error to
+  // `replay=1` (same component instance) starts the replay instead of reusing
+  // the earlier failed start.
+  const started = useRef<{ key: string; promise: Promise<StartResult> } | null>(null);
 
   useEffect(() => {
-    started.current ??= replay ? startReplay(repo) : startJob(repo);
+    const key = `${repo}|${replay ? 'replay' : 'live'}`;
+    if (started.current?.key !== key) {
+      setResult(null);
+      started.current = { key, promise: replay ? startReplay(repo) : startJob(repo) };
+    }
     let live = true;
-    void started.current.then((r) => {
+    void started.current.promise.then((r) => {
       if (live) setResult(r);
     });
     return () => {
@@ -74,35 +81,50 @@ export function ResurrectLauncher({ repo, replay = false }: { repo: string; repl
 
   if (result === null) {
     return (
-      <div className="min-h-screen bg-stone-950 text-stone-100 p-8">
+      <div className="min-h-screen text-stone-100 p-8">
         <p role="status">{replay ? 'Replaying the recorded ritual…' : 'Starting the ritual…'}</p>
       </div>
     );
   }
   if ('error' in result) {
     return (
-      <div className="min-h-screen bg-stone-950 text-stone-100 p-8 space-y-4">
-        <p role="alert" className="text-red-400">
-          {result.error}
-        </p>
-        {result.limited && !replay && <RecordedReplayLink repo={repo} />}
-        <Link href={`/autopsy?repo=${encodeURIComponent(repo)}`} className="block text-purple-400 underline">
-          Back to the autopsy
-        </Link>
-        {!result.limited && !replay && <RecordedReplayLink repo={repo} />}
+      <div className="min-h-screen text-stone-100 flex items-center justify-center p-8">
+        <div className="max-w-lg text-center space-y-4">
+          <p className="text-2xl" aria-hidden="true">
+            ⚰
+          </p>
+          <h1 className="sr-only">Resurrection could not start</h1>
+          <p role="alert" className="text-red-300 font-serif text-lg">
+            {result.error}
+          </p>
+          {!replay && !result.limited && (
+            <Link
+              href={`/autopsy?repo=${encodeURIComponent(repo)}`}
+              className="inline-block px-4 py-2 bg-purple-900 border border-purple-400 text-purple-100 hover:bg-purple-800 rounded transition-colors"
+            >
+              Run the autopsy
+            </Link>
+          )}
+          {(replay || result.limited) && (
+            <Link href={`/autopsy?repo=${encodeURIComponent(repo)}`} className="block text-purple-400 underline">
+              Back to the autopsy
+            </Link>
+          )}
+          {!replay && <RecordedReplayLink repo={repo} />}
+        </div>
       </div>
     );
   }
   return (
     <>
       {replay && (
-        <div className="bg-stone-950 px-8 pt-8">
+        <div className="px-8 pt-8">
           <RecordedReplayLink repo={repo} labelOnly />
         </div>
       )}
       <ResurrectPage repo={repo} jobId={result.jobId} />
       {!replay && (
-        <div className="bg-stone-950 px-8 pb-8">
+        <div className="px-8 pb-8">
           <RecordedReplayLink repo={repo} />
         </div>
       )}
