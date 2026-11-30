@@ -326,7 +326,7 @@ export default async function AutopsyPage({ searchParams }: PageProps) {
           owner={owner}
           name={name}
         />
-        <ResurrectButton />
+        <ResurrectButton report={report} owner={owner} name={name} />
       </footer>
     </div>
   );

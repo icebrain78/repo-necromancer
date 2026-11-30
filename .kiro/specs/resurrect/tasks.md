@@ -86,7 +86,7 @@ Build the Resurrect feature: a worker (`apps/worker`) that clones a dead repo, r
   - Create `apps/web/app/api/resurrect/result/route.ts` GET handler: fetch `WORKER_URL/result/<jobId>`, return JSON
   - Add `WORKER_URL` to `apps/web/.env.example` with a default of `http://localhost:4000`
 
-- [ ] 9. Resurrect UI components and page (`apps/web`)
+- [x] 9. Resurrect UI components and page (`apps/web`)
   - Depends on: 1 (types), 8
   - Create `apps/web/app/resurrect/page.tsx` RSC shell: validate `?repo` param, render `<ResurrectPage repo={repo} />`
   - Create `apps/web/components/ResurrectPage.tsx` ("use client"): open `EventSource` to `/api/resurrect/stream?repo=...` on mount; dispatch events to stage and message state; on `result` stage event, store `ResurrectionResult`; render `<StageTimeline>`, `<MessageLog>`, and `<BeforeAfterPanel>` when complete
