@@ -29,3 +29,4 @@ export { DEPRECATED_PKG_MAP } from './curated-map.js';
 export { planDeterministicFixes } from './deterministic-fixes.js';
 export { filterSecrets } from './secret-filter.js';
 export { computeStatus } from './status-from-runs.js';
+export { replayWithTiming, DEFAULT_REPLAY_MAX_MS } from './replay-timing.js';

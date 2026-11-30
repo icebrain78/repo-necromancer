@@ -42,7 +42,7 @@ Build the Resurrect feature: a worker (`apps/worker`) that clones a dead repo, r
   - Create `packages/core/tests/resurrect/status-from-runs.test.ts` with:
     - Property test: when `final.exitCode === 0` output is always `resurrected`; when both counts null and exit non-zero output is `reburied`; when fail count strictly decreased output is `partially` or `resurrected`
 
-- [ ] 4. Replay timing and event log (core)
+- [x] 4. Replay timing and event log (core)
   - Depends on: 1
   - Create `packages/core/src/resurrect/replay-timing.ts` with `replayWithTiming(events: ResurrectionEvent[], emit: (e: ResurrectionEvent) => void, maxDurationMs?: number): Promise<void>` that emits events spaced by their recorded timestamp deltas, scaled so total duration ≤ `maxDurationMs` (default 90 000 ms)
   - Create `packages/core/tests/resurrect/replay-timing.test.ts` with:
