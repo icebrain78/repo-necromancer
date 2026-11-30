@@ -1,3 +1,6 @@
+/** max_tokens for narrative calls; a 3 to 5 sentence narrative needs roughly 150-300. */
+export const NARRATIVE_MAX_TOKENS = 1024;
+
 /**
  * Stable system prompt for the coroner narrative. Contains the full autopsy
  * rubric and no per-repo data: findings JSON goes in the user message only.
@@ -70,7 +73,7 @@ This rule outranks every style instruction.
 
 # Output format
 
-- Plain text only: one paragraph of 3 to 5 sentences.
+- Plain text only: one paragraph of 3 to 5 sentences. Write at least 3 and at most 5 sentences, and always finish the last sentence.
 - First sentence: state the cause of death, using the finding title and its evidence.
 - Middle sentences: mention the most important other findings, most severe first. Skip minor findings if space is short.
 - Last sentence: the resurrection outlook, based on the fixHint.

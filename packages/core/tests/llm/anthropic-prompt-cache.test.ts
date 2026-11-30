@@ -104,4 +104,32 @@ describe('AnthropicProvider request', () => {
     expect(line).toContain('cache_read_input_tokens=44');
     expect(line).not.toContain('\n');
   });
+
+  it('narrative: sends max_tokens 1024 and a 3-to-5 sentence rule', async () => {
+    const f = mockFetch();
+    await provider.generateNarrative(report);
+    expect(sentBody(f).max_tokens).toBe(1024);
+    expect(NARRATIVE_SYSTEM_PROMPT).toMatch(/3 to 5 sentences/);
+  });
+
+  it('warns on stop_reason max_tokens and still returns the text', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () =>
+      new Response(JSON.stringify({
+        content: [{ type: 'text', text: 'cut off' }],
+        stop_reason: 'max_tokens',
+        usage: {},
+      }), { status: 200 })));
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await expect(provider.generateNarrative(report)).resolves.toBe('cut off');
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not warn on a normal stop', async () => {
+    mockFetch();
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await provider.generateNarrative(report);
+    expect(warn).not.toHaveBeenCalled();
+  });
 });

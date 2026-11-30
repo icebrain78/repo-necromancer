@@ -45,7 +45,7 @@ Make the existing features demo-ready within three days. Tasks are ordered by de
   - Add a test that the three demo repos pass the repo-name validation regex
   - Verify: Vitest, `tsc --noEmit`, `next build`
 
-- [ ] 5. Complete coroner narrative (REQ-D5)
+- [x] 5. Complete coroner narrative (REQ-D5)
   - Depends on: none
   - Update `packages/core/llm/anthropic-provider.ts` and `local-provider.ts`: narrative `maxTokens` to 1024; warn on `stop_reason === 'max_tokens'` / `finish_reason === 'length'`
   - Update `packages/core/llm/narrative-prompt.ts`: require 3 to 5 sentences; keep it the first cached block

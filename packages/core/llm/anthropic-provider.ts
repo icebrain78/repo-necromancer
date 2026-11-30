@@ -6,7 +6,7 @@ import {
   buildFixDiffUserContent,
   stripDiffFences,
 } from './fix-diff-prompt.js';
-import { NARRATIVE_SYSTEM_PROMPT } from './narrative-prompt.js';
+import { NARRATIVE_SYSTEM_PROMPT, NARRATIVE_MAX_TOKENS } from './narrative-prompt.js';
 import { POLISH_SYSTEM_PROMPT } from './polish-prompt.js';
 
 /**
@@ -37,7 +37,9 @@ export class AnthropicProvider implements LlmProvider {
       findings: report.findings,
     });
 
-    return this.#callMessages(NARRATIVE_SYSTEM_PROMPT, userContent);
+    return this.#callMessages(NARRATIVE_SYSTEM_PROMPT, userContent, {
+      maxTokens: NARRATIVE_MAX_TOKENS,
+    });
   }
 
   /**
@@ -130,6 +132,12 @@ export class AnthropicProvider implements LlmProvider {
       ` cache_creation_input_tokens=${usage['cache_creation_input_tokens'] ?? 0}` +
       ` cache_read_input_tokens=${usage['cache_read_input_tokens'] ?? 0}`,
     );
+
+    if (data['stop_reason'] === 'max_tokens') {
+      console.warn(
+        `[anthropic] model=${this.model} stopped at max_tokens=${body.max_tokens}; output may be truncated`,
+      );
+    }
 
     // Extract the first text content block
     const content = data['content'] as Array<Record<string, unknown>> | undefined;

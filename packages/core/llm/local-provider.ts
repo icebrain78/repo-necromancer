@@ -6,7 +6,7 @@ import {
   buildFixDiffUserContent,
   stripDiffFences,
 } from './fix-diff-prompt.js';
-import { NARRATIVE_SYSTEM_PROMPT } from './narrative-prompt.js';
+import { NARRATIVE_SYSTEM_PROMPT, NARRATIVE_MAX_TOKENS } from './narrative-prompt.js';
 import { POLISH_SYSTEM_PROMPT } from './polish-prompt.js';
 
 /**
@@ -36,7 +36,7 @@ export class LocalProvider implements LlmProvider {
       findings: report.findings,
     });
 
-    return this.#callChat(NARRATIVE_SYSTEM_PROMPT, userContent);
+    return this.#callChat(NARRATIVE_SYSTEM_PROMPT, userContent, NARRATIVE_MAX_TOKENS);
   }
 
   /**
@@ -103,6 +103,12 @@ export class LocalProvider implements LlmProvider {
     const choices = data['choices'] as Array<Record<string, unknown>> | undefined;
     const message = choices?.[0]?.['message'] as Record<string, unknown> | undefined;
     const text = message?.['content'] as string | undefined;
+
+    if (choices?.[0]?.['finish_reason'] === 'length') {
+      console.warn(
+        `[local-llm] model=${this.model} stopped at max_tokens=${maxTokens}; output may be truncated`,
+      );
+    }
 
     if (!text) {
       throw new Error('Local LLM returned no content');
