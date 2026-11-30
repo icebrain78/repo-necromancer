@@ -104,7 +104,7 @@ Build the Resurrect feature: a worker (`apps/worker`) that clones a dead repo, r
   - Create `packages/core/tests/resurrect/replay-integration.test.ts`: build a 5-event log, call `replayWithTiming` with `maxDurationMs = 500`, assert all 5 events emitted in correct order within 550 ms (fake timers)
   - All tests: `LLM_PROVIDER=none`; no Docker; no network
 
-- [ ] 11. Build and typecheck verification
+- [x] 11. Build and typecheck verification
   - Depends on: all
   - Run `pnpm --filter ./packages/core exec tsc --noEmit` and the full Vitest suite for `packages/core` (all network mocked, `LLM_PROVIDER=none`)
   - Run `pnpm --filter ./apps/worker exec tsc --noEmit`
