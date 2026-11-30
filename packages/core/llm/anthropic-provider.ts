@@ -9,6 +9,12 @@ import {
 import { NARRATIVE_SYSTEM_PROMPT, NARRATIVE_MAX_TOKENS } from './narrative-prompt.js';
 import { POLISH_SYSTEM_PROMPT } from './polish-prompt.js';
 
+const FIX_DIFF_MAX_TOKENS = 16000;
+const DIFF_ONLY_INSTRUCTION =
+  'Reply with a minimal unified diff only. No prose, no explanation, no code fences.';
+const RETRY_INSTRUCTION =
+  'Your previous reply was cut off. Touch at most 3 files and keep every hunk as small as possible.';
+
 /**
  * LLM provider that calls the Anthropic Claude Messages API.
  *
@@ -62,23 +68,51 @@ export class AnthropicProvider implements LlmProvider {
    * each sent as a cached block; cache token counts are logged.
    */
   async generateFixDiff(context: FixDiffContext): Promise<string> {
-    const text = await this.#callMessages(
+    const userContent = buildFixDiffUserContent(context);
+    const extraSystem = [buildFindingsBlock(context)];
+
+    let result = await this.#request(
       FIX_DIFF_SYSTEM_PROMPT,
-      buildFixDiffUserContent(context),
-      { maxTokens: 4096, extraSystem: [buildFindingsBlock(context)] },
+      `${userContent}\n\n${DIFF_ONLY_INSTRUCTION}`,
+      { maxTokens: FIX_DIFF_MAX_TOKENS, extraSystem },
     );
-    return stripDiffFences(text);
+
+    if (result.stopReason === 'max_tokens') {
+      console.warn(
+        '[anthropic] fix diff hit max_tokens; retrying once with at most 3 files',
+      );
+      result = await this.#request(
+        FIX_DIFF_SYSTEM_PROMPT,
+        `${userContent}\n\n${DIFF_ONLY_INSTRUCTION}\n${RETRY_INSTRUCTION}`,
+        { maxTokens: FIX_DIFF_MAX_TOKENS, extraSystem },
+      );
+      if (result.stopReason === 'max_tokens') {
+        throw new Error(
+          'Anthropic API output truncated at max_tokens after retry; diff is incomplete',
+        );
+      }
+    }
+    return stripDiffFences(result.text);
   }
 
-  /**
-   * Shared internal caller: sends a single-turn chat message with a cached
-   * system prompt and returns the first text content block.
-   */
   async #callMessages(
     systemPrompt: string,
     userContent: string,
     opts: { maxTokens?: number; extraSystem?: string[] } = {},
   ): Promise<string> {
+    return (await this.#request(systemPrompt, userContent, opts)).text;
+  }
+
+  /**
+   * Shared internal caller: sends a single-turn chat message with a cached
+   * system prompt and returns the concatenated text blocks plus stop_reason.
+   * Non-text blocks (thinking etc.) are ignored but their types are logged.
+   */
+  async #request(
+    systemPrompt: string,
+    userContent: string,
+    opts: { maxTokens?: number; extraSystem?: string[] } = {},
+  ): Promise<{ text: string; stopReason: string | undefined }> {
     const body = {
       model: this.model,
       max_tokens: opts.maxTokens ?? 512,
@@ -123,6 +157,9 @@ export class AnthropicProvider implements LlmProvider {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const data = (await response.json()) as Record<string, any>;
 
+    const stopReason = data['stop_reason'] as string | undefined;
+    const content = (data['content'] ?? []) as Array<Record<string, unknown>>;
+    const blockTypes = content.map((b) => String(b?.['type'])).join(',');
     // One log line per call with all token counts (tech steering)
     const usage = (data['usage'] ?? {}) as Record<string, number | undefined>;
     console.log(
@@ -130,24 +167,27 @@ export class AnthropicProvider implements LlmProvider {
       ` input_tokens=${usage['input_tokens'] ?? 0}` +
       ` output_tokens=${usage['output_tokens'] ?? 0}` +
       ` cache_creation_input_tokens=${usage['cache_creation_input_tokens'] ?? 0}` +
-      ` cache_read_input_tokens=${usage['cache_read_input_tokens'] ?? 0}`,
+      ` cache_read_input_tokens=${usage['cache_read_input_tokens'] ?? 0}` +
+      ` stop_reason=${stopReason ?? 'unknown'} content_blocks=[${blockTypes}]`,
     );
 
-    if (data['stop_reason'] === 'max_tokens') {
+    if (stopReason === 'max_tokens') {
       console.warn(
         `[anthropic] model=${this.model} stopped at max_tokens=${body.max_tokens}; output may be truncated`,
       );
     }
 
-    // Extract the first text content block
-    const content = data['content'] as Array<Record<string, unknown>> | undefined;
-    const firstBlock = content?.[0];
-    const text = firstBlock?.['type'] === 'text' ? (firstBlock['text'] as string) : '';
+    const text = content
+      .filter((b) => b?.['type'] === 'text' && typeof b['text'] === 'string')
+      .map((b) => b['text'] as string)
+      .join('');
 
     if (!text) {
-      throw new Error('Anthropic API returned no text content');
+      throw new Error(
+        `Anthropic API returned no text content (stop_reason=${stopReason ?? 'unknown'}, blocks=[${blockTypes}])`,
+      );
     }
 
-    return text;
+    return { text, stopReason };
   }
 }
