@@ -79,7 +79,7 @@ Build the Resurrect feature: a worker (`apps/worker`) that clones a dead repo, r
   - Validate `repo` param against `^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+$` on every endpoint; 400 otherwise
   - Create three JSONL replay fixtures under `fixtures/replays/`: `juampi92-auto-updater.jsonl`, `kevva-brightness-cli.jsonl`, `tslide-tslide.jsonl` (synthesized from the design's expected outcomes; to be replaced with real recordings post live run)
 
-- [ ] 8. Web API routes and proxy (`apps/web`)
+- [x] 8. Web API routes and proxy (`apps/web`)
   - Depends on: 7
   - Create `apps/web/app/api/resurrect/start/route.ts` POST handler: validate repo, forward to `WORKER_URL/start`, return `{ jobId }`
   - Create `apps/web/app/api/resurrect/stream/route.ts` GET handler: open SSE stream to `WORKER_URL/events/<jobId>`, pipe to response with `Content-Type: text/event-stream`, close on worker disconnect
