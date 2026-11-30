@@ -111,7 +111,7 @@ Build the Resurrect feature: a worker (`apps/worker`) that clones a dead repo, r
   - Run `pnpm --filter ./apps/web exec next build`
   - Fix any strict-mode or lint failures introduced by the feature
 
-- [ ] 12. Commit and update spec status
+- [x] 12. Commit and update spec status
   - Depends on: 11
   - Commit with message referencing the spec: `resurrect: tasks 1-N - sandbox fix loop and SSE stream`
   - Mark tasks complete in this file as each lands (imperative commit messages referencing the spec task)
