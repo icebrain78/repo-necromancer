@@ -10,9 +10,11 @@
  *   2. broken test script — when a `missing-test-script` finding is present
  *   3. curated package swaps — when a `deprecated-deps` finding is present and
  *      the deprecated package is in DEPRECATED_PKG_MAP
- *   4. major version bumps — when an `outdated-majors` finding is present
+ *   4. dependency bumps — when an `outdated-majors` finding lists a package whose
+ *      latest version is not satisfied by its declared range (deps before devDeps)
  */
 
+import semver from 'semver';
 import type { AutopsyReport, Fix } from '../types.js';
 import { DEPRECATED_PKG_MAP } from './curated-map.js';
 
@@ -61,7 +63,7 @@ function outdatedPackagePairs(evidence: string): Array<{ name: string; latest: s
   const pairs: Array<{ name: string; latest: string }> = [];
   // Match: "pkgName: <declared> → <latest>"
   // The arrow character is U+2192 (→), as produced by buildDepFindings.
-  const re = /(?:^|,\s*)([^:,]+):\s*\S+\s*→\s*(\S+)/g;
+  const re = /(?:^|,\s*)([^:,]+):\s*\S+\s*→\s*([^\s,]+)/g;
   let match: RegExpExecArray | null;
   while ((match = re.exec(evidence)) !== null) {
     const name = match[1]?.trim();
@@ -163,21 +165,27 @@ export function planDeterministicFixes(
   // ------------------------------------------------------------------
   const outdatedFinding = report.findings.find((f) => f.category === 'outdated-majors');
   if (outdatedFinding) {
-    const pairs = outdatedPackagePairs(outdatedFinding.evidence);
-    for (const { name, latest } of pairs) {
-      // Confirm the package is in this repo's dependencies or devDependencies
-      const deps = (pkgJson['dependencies'] ?? {}) as Record<string, unknown>;
-      const devDeps = (pkgJson['devDependencies'] ?? {}) as Record<string, unknown>;
-      const inDeps = Object.prototype.hasOwnProperty.call(deps, name);
-      const inDevDeps = Object.prototype.hasOwnProperty.call(devDeps, name);
-      if (!inDeps && !inDevDeps) continue;
-
-      fixes.push({
-        kind: 'deterministic',
-        description: `Bump '${name}' to latest major version ${latest}`,
-        filesTouched: ['package.json'],
-        diff: '',
-      });
+    const latestByName = new Map(
+      outdatedPackagePairs(outdatedFinding.evidence).map((p) => [p.name, p.latest] as const),
+    );
+    const deps = (pkgJson['dependencies'] ?? {}) as Record<string, unknown>;
+    const devDeps = (pkgJson['devDependencies'] ?? {}) as Record<string, unknown>;
+    // One package per step; dependencies first, then devDependencies.
+    for (const section of [deps, devDeps]) {
+      for (const [name, declared] of Object.entries(section)) {
+        const latest = latestByName.get(name);
+        if (latest === undefined || typeof declared !== 'string') continue;
+        if (fixes.some((f) => f.description.startsWith(`Bump '${name}' `))) continue;
+        // Caret semantics: for 0.x the minor is the breaking component.
+        if (semver.validRange(declared) === null || semver.valid(latest) === null) continue;
+        if (semver.satisfies(latest, declared)) continue;
+        fixes.push({
+          kind: 'deterministic',
+          description: `Bump '${name}' to latest version ${latest}`,
+          filesTouched: ['package.json'],
+          diff: '',
+        });
+      }
     }
   }
 

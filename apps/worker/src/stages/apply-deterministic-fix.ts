@@ -6,6 +6,7 @@
 
 import { readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import semver from 'semver';
 import type { Fix } from '@repo-necromancer/core/types';
 
 type Json = Record<string, unknown>;
@@ -151,10 +152,10 @@ async function mutatePkg(repoDir: string, fn: (pkg: Json) => boolean): Promise<b
   return true;
 }
 
-/** `^N.0.0` from a version like "5", "5.1.2" or "v5.1.2"; null when no major is found. */
-function caretMajor(latest: string): string | null {
-  const m = /(\d+)/.exec(latest);
-  return m?.[1] ? `^${m[1]}.0.0` : null;
+/** `^<version>` for a valid semver version; null otherwise. */
+function caretRange(latest: string): string | null {
+  const v = semver.valid(latest);
+  return v === null ? null : `^${v}`;
 }
 
 /**
@@ -189,10 +190,10 @@ export async function applyDeterministicFix(repoDir: string, fix: Fix): Promise<
     return mutatePkg(repoDir, (pkg) => setVersion(pkg, name, '^9.0.1'));
   }
 
-  const bump = /^Bump '([^']+)' to latest major version (.+)$/.exec(d);
+  const bump = /^Bump '([^']+)' to latest (?:major )?version (.+)$/.exec(d);
   if (bump?.[1] && bump[2]) {
     const name = bump[1];
-    const range = caretMajor(bump[2]);
+    const range = caretRange(bump[2]);
     if (range === null) return false;
     return mutatePkg(repoDir, (pkg) => setVersion(pkg, name, range));
   }

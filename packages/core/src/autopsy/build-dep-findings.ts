@@ -1,3 +1,4 @@
+import semver from 'semver';
 import type { AutopsyFinding } from '../types.js';
 
 export interface DepResult {
@@ -32,13 +33,15 @@ export function buildDepFindings(results: DepResult[]): AutopsyFinding[] {
       deprecated.push({ name: r.name, message: r.deprecated });
     }
 
-    // Outdated-majors check
+    // Outdated check: latest is not allowed by the declared range (0.x minors count).
     if (r.latest !== null && r.minVersion !== null) {
       const latestMajor = parseMajor(r.latest);
       const minMajor = parseMajor(r.minVersion);
-      if (latestMajor !== null && minMajor !== null && latestMajor > minMajor) {
-        outdated.push({ name: r.name, declared: r.declared, latest: r.latest });
-      }
+      const behind =
+        semver.validRange(r.declared) !== null && semver.valid(r.latest) !== null
+          ? !semver.satisfies(r.latest, r.declared)
+          : latestMajor !== null && minMajor !== null && latestMajor > minMajor;
+      if (behind) outdated.push({ name: r.name, declared: r.declared, latest: r.latest });
     }
   }
 

@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import semver from 'semver';
 import * as fc from 'fast-check';
 import {
   buildDepFindings,
@@ -127,6 +128,13 @@ describe('buildDepFindings – unit tests', () => {
     expect(arrowCount).toBeLessThanOrEqual(10);
   });
 
+  it('flags 0.x minor bumps that the caret range does not allow', () => {
+    const findings = buildDepFindings([
+      makeResult({ name: 'adm-zip', declared: '^0.4.7', latest: '0.5.16', minVersion: '0.4.7' }),
+    ]);
+    expect(findings.find((f) => f.id === 'outdated-majors')?.evidence).toContain('adm-zip');
+  });
+
   it('does not produce outdated-majors when same major', () => {
     const results = [
       makeResult({ name: 'lodash', declared: '^4.0.0', latest: '4.17.21', minVersion: '4.0.0' }),
@@ -224,7 +232,7 @@ describe('buildDepFindings – property tests', () => {
     );
   });
 
-  /** outdated-majors is only produced when at least one major lag exists. */
+  /** outdated-majors is only produced when at least one latest version falls outside its declared range. */
   it('produces outdated-majors only when at least one dep is behind a major', () => {
     fc.assert(
       fc.property(fc.array(depResultArb), (results) => {
@@ -232,6 +240,9 @@ describe('buildDepFindings – property tests', () => {
         const hasOutdated = findings.some((f) => f.id === 'outdated-majors');
         const anyOutdated = results.some((r) => {
           if (r.latest === null || r.minVersion === null) return false;
+          if (semver.validRange(r.declared) !== null && semver.valid(r.latest) !== null) {
+            return !semver.satisfies(r.latest, r.declared);
+          }
           const latestMajor = parseInt(r.latest.split('.')[0] ?? '0', 10);
           const minMajor = parseInt(r.minVersion.split('.')[0] ?? '0', 10);
           return !isNaN(latestMajor) && !isNaN(minMajor) && latestMajor > minMajor;

@@ -214,6 +214,32 @@ describe('planDeterministicFixes', () => {
     expect(fixes.some((f) => f.description.includes('mocha'))).toBe(false);
   });
 
+  it('0.x caret: ^0.4.7 with latest 0.5.1 → bump planned (minor is breaking)', () => {
+    const report = emptyReport([outdatedFinding('adm-zip: ^0.4.7 → 0.5.1')]);
+    const fixes = planDeterministicFixes(report, { dependencies: { 'adm-zip': '^0.4.7' } });
+    expect(fixes.some((f) => f.description.includes("'adm-zip'") && /0\.5\.1/.test(f.description))).toBe(true);
+  });
+
+  it('no bump when latest is satisfied by the declared range', () => {
+    const report = emptyReport([outdatedFinding('lodash: ^4.0.0 → 4.17.21')]);
+    const fixes = planDeterministicFixes(report, { dependencies: { lodash: '^4.0.0' } });
+    expect(fixes.some((f) => f.description.includes('lodash'))).toBe(false);
+  });
+
+  it('bumps dependencies before devDependencies, one fix per package', () => {
+    const report = emptyReport([
+      outdatedFinding('mocha: ^4.0.0 → 10.0.0, adm-zip: ^0.4.7 → 0.5.1'),
+    ]);
+    const pkg = {
+      dependencies: { 'adm-zip': '^0.4.7' },
+      devDependencies: { mocha: '^4.0.0' },
+    };
+    const bumps = planDeterministicFixes(report, pkg).filter((f) => f.description.startsWith('Bump'));
+    expect(bumps).toHaveLength(2);
+    expect(bumps[0]?.description).toContain('adm-zip');
+    expect(bumps[1]?.description).toContain('mocha');
+  });
+
   it('all fixes have kind deterministic', () => {
     const report = emptyReport([
       missingTestScriptFinding(),
