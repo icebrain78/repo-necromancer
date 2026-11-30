@@ -95,7 +95,7 @@ Build the Resurrect feature: a worker (`apps/worker`) that clones a dead repo, r
   - Create `apps/web/components/BeforeAfterPanel.tsx`: before/after test count table (pass/fail or "unknown"), status badge (`resurrected` green / `partially` amber / `reburied` red), collapsible fixes list, `<pre>` diff viewer (syntax-highlighted with CSS only), `.kiro` pack download button (zip via `zipPack` on the client or pre-built by worker)
   - Update `apps/web/components/ResurrectButton.tsx`: enable the button, POST to `/api/resurrect/start`, then `router.push('/resurrect?repo=...')` on success
 
-- [ ] 10. Integration tests with fake implementations
+- [x] 10. Integration tests with fake implementations
   - Depends on: 6, 7, 9
   - Create `packages/core/tests/resurrect/job-runner-integration.test.ts` using fake implementations of `RepoCloner`, `SandboxRunner`, `PatchApplier`:
     - Fake `SandboxRunner`: first call returns exit 1 with mocha-format output "2 passing, 1 failing"; second call returns exit 0 "3 passing"
