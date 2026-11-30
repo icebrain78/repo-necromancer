@@ -38,7 +38,7 @@ Make the existing features demo-ready within three days. Tasks are ordered by de
   - Add tests: palette contrast ratios meet AA; every animation class is disabled in the reduced-motion block; before/after formatter properties
   - Verify: Vitest, `tsc --noEmit`, `next build`; manual check with reduced motion enabled
 
-- [ ] 4. Landing page (REQ-D4)
+- [x] 4. Landing page (REQ-D4)
   - Depends on: 3
   - Update `apps/web/app/page.tsx`: one-line pitch, `GraveyardInput`, `DemoGraves`
   - Create `apps/web/components/DemoGraves.tsx` with three links to `juampi92/auto-updater`, `lambtron/medium-cli`, `tslide/tslide` autopsy pages

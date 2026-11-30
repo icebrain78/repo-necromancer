@@ -1,11 +1,12 @@
 /**
  * Landing page – the entry point to Repo Necromancer.
  *
- * Renders the application title, a short tagline, and the GraveyardInput
- * component. On submit, GraveyardInput navigates to /graveyard?q=<value>.
+ * Renders the application title, a one-line pitch, the GraveyardInput
+ * component and the DemoGraves links. On submit, GraveyardInput navigates to /graveyard?q=<value>.
  */
 
 import { GraveyardInput } from '../components/GraveyardInput';
+import { DemoGraves } from '../components/DemoGraves';
 
 export default function HomePage() {
   return (
@@ -15,12 +16,14 @@ export default function HomePage() {
           Repo Necromancer
         </h1>
         <p className="text-stone-400 text-lg max-w-md">
-          Resurrect abandoned GitHub repositories. Enter a username or repo URL
-          to unearth its fate.
+          Resurrect abandoned GitHub repositories: diagnose, rebuild, and
+          restore them as Kiro context.
         </p>
       </div>
 
       <GraveyardInput />
+
+      <DemoGraves />
 
       <footer className="absolute bottom-6 text-stone-600 text-xs">
         Powered by GitHub, npm registry, and endoflife.date
