@@ -1,4 +1,4 @@
-/** GET /api/resurrect/recording?repo=owner/name - 200 `{ recorded: true }` or 404 when the worker has no recording. */
+/** GET /api/resurrect/recording?repo=owner/name - 200 `{ recorded, recordedAt, nodeVersion, npmVersion }` or 404 when the worker has no recording. */
 
 import { NextResponse } from 'next/server';
 import { isValidRepo, workerUrl } from '../../../../lib/worker-proxy';
@@ -22,7 +22,16 @@ export async function GET(request: Request): Promise<NextResponse> {
   } catch {
     return NextResponse.json({ error: 'Worker unavailable.' }, { status: 502 });
   }
-  if (upstream.status === 200) return NextResponse.json({ recorded: true });
+  if (upstream.status === 200) {
+    const info = (await upstream.json().catch(() => null)) as Record<string, unknown> | null;
+    const pick = (k: string): string | null => (typeof info?.[k] === 'string' ? (info[k] as string) : null);
+    return NextResponse.json({
+      recorded: true,
+      recordedAt: pick('recordedAt'),
+      nodeVersion: pick('nodeVersion'),
+      npmVersion: pick('npmVersion'),
+    });
+  }
   if (upstream.status === 404) return NextResponse.json({ recorded: false }, { status: 404 });
   return NextResponse.json({ error: 'Worker error.' }, { status: 502 });
 }

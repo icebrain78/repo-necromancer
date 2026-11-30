@@ -1,12 +1,14 @@
 import type { AddressInfo } from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import type http from 'node:http';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { AutopsyReport, ResurrectionEvent } from '@repo-necromancer/core/types';
 import { createServer, defaultDeps } from '../src/server.js';
-import { loadReplayEvents, replayFileName, resolveReplayDir } from '../src/replay.js';
+import { parseRecording } from '@repo-necromancer/core/resurrect';
+import { loadReplayEvents, resolveReplayDir } from '../src/replay.js';
 
 const report: AutopsyReport = {
   owner: 'tslide',
@@ -33,22 +35,33 @@ const post = (body: unknown): Promise<Response> =>
   fetch(`${base}/start`, { method: 'POST', body: JSON.stringify(body) });
 
 describe('replay fixtures', () => {
-  it('ships a parsable log per demo repo ending in a result event', async () => {
-    for (const repo of ['juampi92/auto-updater', 'kevva/brightness-cli', 'tslide/tslide']) {
-      const events = await loadReplayEvents(repo, resolveReplayDir());
-      expect(events, repo).not.toBeNull();
-      const last = events![events!.length - 1]!;
-      expect(last.stage).toBe('result');
-      expect(last.data?.['result']).toBeDefined();
+  it('ships only real recordings in fixtures/replays', async () => {
+    const files = await readdir(resolveReplayDir());
+    expect(files.filter((f) => f.endsWith('.jsonl'))).toEqual([]);
+    for (const f of files.filter((n) => n.endsWith('.json'))) {
+      const rec = parseRecording(JSON.parse(await readFile(path.join(resolveReplayDir(), f), 'utf8')));
+      expect(rec, f).not.toBeNull();
+      expect(f).toBe(`${rec!.repo.replace('/', '__')}.json`);
+      expect(rec!.events[rec!.events.length - 1]?.stage).toBe('result');
     }
   });
 
-  it('returns null when no log exists', async () => {
+  it('the real juampi92/auto-updater recording loads', async () => {
+    expect(await loadReplayEvents('juampi92/auto-updater', resolveReplayDir())).not.toBeNull();
+  });
+
+  it('returns null when no recording exists', async () => {
     expect(await loadReplayEvents('nobody/nothing', resolveReplayDir())).toBeNull();
   });
 
-  it('maps owner/name to a file name', () => {
-    expect(replayFileName('a/b')).toBe('a-b.jsonl');
+  it('never replays the synthesized test logs', async () => {
+    const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures');
+    for (const f of ['tslide-tslide', 'kevva-brightness-cli', 'juampi92-auto-updater']) {
+      const lines = (await readFile(path.join(dir, `${f}.jsonl`), 'utf8')).trim().split('\n');
+      expect(lines.length).toBeGreaterThan(3);
+      for (const l of lines) expect((JSON.parse(l) as ResurrectionEvent).data?.['synthesized']).toBe(true);
+    }
+    expect(await loadReplayEvents('tslide/tslide', dir)).toBeNull();
   });
 });
 
@@ -74,7 +87,7 @@ describe('worker HTTP server (replay mode)', () => {
   });
 
   it('starts a replay, streams SSE events and serves the result', async () => {
-    const res = await post({ repo: 'tslide/tslide', autopsyReport: report });
+    const res = await post({ repo: 'juampi92/auto-updater', autopsyReport: report });
     expect(res.status).toBe(202);
     const { jobId } = (await res.json()) as { jobId: string };
 

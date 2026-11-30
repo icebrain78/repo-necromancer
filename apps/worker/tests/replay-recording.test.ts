@@ -193,11 +193,14 @@ describe('recording files', () => {
     expect(await loadReplayEvents('a/b', replayDir)).toBeNull();
   });
 
-  it('still reads legacy .jsonl logs', async () => {
+  it('ignores legacy .jsonl logs and synthesized recordings', async () => {
     const e = { jobId: 'j', repo: 'a/b', stage: 'clone', message: 'm', timestamp: '2026-01-01T00:00:00Z' };
     await writeFile(path.join(replayDir, 'a-b.jsonl'), `${JSON.stringify(e)}\n`);
-    expect(await loadReplayEvents('a/b', replayDir)).toEqual([e]);
-    expect(await hasRecording(replayDir, 'a/b')).toBe(false);
+    expect(await loadReplayEvents('a/b', replayDir)).toBeNull();
+    const fake = { repo: 'a/b', recordedAt: '2026-01-01T00:00:00Z', events: [{ ...e, data: { synthesized: true } }], result: {} };
+    await writeFile(path.join(replayDir, 'a__b.json'), JSON.stringify(fake));
+    expect(await loadRecording(replayDir, 'a/b')).toBeNull();
+    expect(await loadReplayEvents('a/b', replayDir)).toBeNull();
   });
 });
 
@@ -221,9 +224,17 @@ describe('GET /recordings/:owner/:name and replay start', () => {
       repo: 'a/b',
       recordedAt: '2026-01-01T00:00:00.000Z',
       events: [e],
-      result: { repo: 'a/b', status: 'resurrected' },
+      result: { repo: 'a/b', status: 'resurrected', nodeVersion: '22.1.0', npmVersion: '10.9.9' },
     });
-    expect((await fetch(`${base}/recordings/a/b`)).status).toBe(200);
+    const ok = await fetch(`${base}/recordings/a/b`);
+    expect(ok.status).toBe(200);
+    expect(await ok.json()).toEqual({
+      repo: 'a/b',
+      recorded: true,
+      recordedAt: '2026-01-01T00:00:00.000Z',
+      nodeVersion: '22.1.0',
+      npmVersion: '10.9.9',
+    });
     expect((await fetch(`${base}/recordings/a/b%20c`)).status).toBe(400);
   });
 

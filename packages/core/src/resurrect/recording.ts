@@ -45,6 +45,8 @@ export function parseRecording(input: unknown): Recording | null {
     if (typeof repo !== 'string' || typeof recordedAt !== 'string') return null;
     if (!Array.isArray(events) || events.length === 0 || !events.every(isEvent)) return null;
     if (!isRecord(result)) return null;
+    // Integrity: only real live-run recordings are accepted, never synthesized logs.
+    if (events.some((e) => e.data?.['synthesized'] !== undefined) || result['synthesized'] !== undefined) return null;
     return { repo, recordedAt, events, result };
   } catch {
     return null;

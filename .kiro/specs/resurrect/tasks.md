@@ -77,7 +77,7 @@ Build the Resurrect feature: a worker (`apps/worker`) that clones a dead repo, r
     - `GET /events/:jobId` → SSE stream from event log (live tail or replay based on `REPLAY_MODE`)
     - `GET /result/:jobId` → return final `ResurrectionResult` from event log (the last `result`-stage event's data)
   - Validate `repo` param against `^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+$` on every endpoint; 400 otherwise
-  - Create three JSONL replay fixtures under `fixtures/replays/`: `juampi92-auto-updater.jsonl`, `kevva-brightness-cli.jsonl`, `tslide-tslide.jsonl` (synthesized from the design's expected outcomes; to be replaced with real recordings post live run)
+  - Create three JSONL replay fixtures under `fixtures/replays/`: `juampi92-auto-updater.jsonl`, `kevva-brightness-cli.jsonl`, `tslide-tslide.jsonl` (synthesized; SUPERSEDED: moved to `apps/worker/tests/fixtures/`, test-only, never replayed. Only real `<owner>__<name>.json` recordings are served)
 
 - [x] 8. Web API routes and proxy (`apps/web`)
   - Depends on: 7

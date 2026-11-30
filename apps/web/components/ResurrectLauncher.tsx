@@ -91,6 +91,11 @@ export function ResurrectLauncher({ repo, replay = false }: { repo: string; repl
   }
   return (
     <>
+      {replay && (
+        <div className="bg-stone-950 px-8 pt-8">
+          <RecordedReplayLink repo={repo} labelOnly />
+        </div>
+      )}
       <ResurrectPage repo={repo} jobId={result.jobId} />
       {!replay && (
         <div className="bg-stone-950 px-8 pb-8">

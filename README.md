@@ -41,7 +41,11 @@ The worker runs each build in a throwaway `node:22-slim` container through the l
 
 ### Replay mode (no Docker, no LLM)
 
-Recordings live in `fixtures/replays/`. Start the worker with `REPLAY_MODE=1` to serve a recording whenever one exists for the requested repo. The resurrect page also offers "Watch recorded resurrection" when the worker has a recording. `fixtures/replays/juampi92__auto-updater.json` is a real recording of a live run on `juampi92/auto-updater`. The `.jsonl` files next to it are older fixtures with synthesized events.
+Replay uses only real recordings: `fixtures/replays/<owner>__<name>.json`, written by the worker after a live `resurrected` job. Nothing is synthesized. Start the worker with `REPLAY_MODE=1` to serve a recording whenever one exists for the requested repo.
+
+On the resurrect page, "Watch recorded resurrection" appears only when a recording exists. The replay view shows "Recorded live run on <recordedAt>" with the node and npm versions from that run. If a repo has no recording, the page says so and offers only a live run. Currently `juampi92/auto-updater` is the only recorded repo.
+
+The worker rejects files marked `synthesized`. The synthesized event logs for `tslide/tslide`, `kevva/brightness-cli` and `juampi92/auto-updater` are test-only data in `apps/worker/tests/fixtures/*.jsonl`. They are never replayed and their outcomes were not observed.
 
 ### Verify
 

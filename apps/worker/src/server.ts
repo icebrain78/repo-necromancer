@@ -11,7 +11,7 @@ import { GitPatchApplier } from './git/patch-applier.js';
 import { GitRepoCloner } from './git/repo-cloner.js';
 import { runJob } from './job-runner.js';
 import { loadReplayEvents, replayJob, resolveReplayDir } from './replay.js';
-import { hasRecording } from './replay-recording.js';
+import { loadRecording } from './replay-recording.js';
 import type { JobDeps } from './stages/types.js';
 import { isValidRepo, JobValidationError } from './validate-repo.js';
 
@@ -22,7 +22,7 @@ export interface ServerOpts {
   workDir: string;
   /** `REPLAY_MODE=1`: serve recorded logs when one exists for the repo. */
   replayMode: boolean;
-  /** Directory with `<owner>-<name>.jsonl` logs. */
+  /** Directory with real `<owner>__<name>.json` recordings. */
   replayDir?: string;
   /** Replay time budget; defaults to core's 90 s. */
   replayMaxMs?: number;
@@ -238,9 +238,16 @@ export function createServer(opts: ServerOpts): http.Server {
   }
 
   async function handleRecording(repo: string, res: http.ServerResponse): Promise<void> {
-    const found = await hasRecording(opts.replayDir ?? resolveReplayDir(), repo);
-    if (!found) return sendJson(res, 404, { error: 'No recording.' });
-    sendJson(res, 200, { repo, recorded: true });
+    const rec = await loadRecording(opts.replayDir ?? resolveReplayDir(), repo);
+    if (rec === null) return sendJson(res, 404, { error: 'No recording.' });
+    const str = (v: unknown): string | null => (typeof v === 'string' && v !== '' && v !== 'unknown' ? v : null);
+    sendJson(res, 200, {
+      repo,
+      recorded: true,
+      recordedAt: rec.recordedAt,
+      nodeVersion: str(rec.result['nodeVersion']),
+      npmVersion: str(rec.result['npmVersion']),
+    });
   }
 
   return http.createServer((req, res) => {
