@@ -9,7 +9,7 @@ import { ResurrectLauncher } from '../../components/ResurrectLauncher';
 import { isValidJobId, isValidRepo } from '../../lib/worker-proxy';
 
 interface PageProps {
-  searchParams: Promise<{ repo?: string | string[]; jobId?: string | string[] }>;
+  searchParams: Promise<{ repo?: string | string[]; jobId?: string | string[]; replay?: string | string[] }>;
 }
 
 function first(v: string | string[] | undefined): string | undefined {
@@ -22,7 +22,7 @@ export default async function Page({ searchParams }: PageProps) {
   const jobId = first(sp.jobId);
 
   if (isValidRepo(repo) && jobId === undefined) {
-    return <ResurrectLauncher repo={repo} />;
+    return <ResurrectLauncher repo={repo} replay={first(sp.replay) === '1'} />;
   }
 
   if (!isValidRepo(repo) || !isValidJobId(jobId)) {

@@ -17,7 +17,7 @@ Make the existing features demo-ready within three days. Tasks are ordered by de
   - Add a regression test that `Dead` tombstones link to `/autopsy?repo=...` and other statuses do not
   - Verify: Vitest, `tsc --noEmit`, `next build`
 
-- [ ] 2. Replay recording (REQ-D2)
+- [x] 2. Replay recording (REQ-D2)
   - Depends on: 1
   - Create `packages/core/src/resurrect/recording.ts` with `Recording`, `parseRecording`, `serializeRecording`; export from the resurrect entry point
   - Create `packages/core/tests/resurrect/recording.test.ts` with fast-check round-trip and junk-input properties

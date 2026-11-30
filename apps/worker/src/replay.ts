@@ -1,6 +1,6 @@
 /**
- * Replay mode: streams a recorded `fixtures/replays/<owner>-<name>.jsonl`
- * through `replayWithTiming`. Needs no Docker, network or LLM.
+ * Replay mode: streams a recording (`<owner>__<name>.json`, or the legacy
+ * `<owner>-<name>.jsonl`) from the replay dir through `replayWithTiming`. Needs no Docker, network or LLM.
  */
 
 import { readFile } from 'node:fs/promises';
@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { replayWithTiming } from '@repo-necromancer/core/resurrect';
 import type { ResurrectionEvent } from '@repo-necromancer/core/types';
+import { loadRecording } from './replay-recording.js';
 import { assertValidRepo } from './validate-repo.js';
 
 const CHECKOUT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -35,11 +36,20 @@ function isEvent(value: unknown): value is ResurrectionEvent {
   );
 }
 
-/** Loads recorded events; null when no log exists for the repo or it is empty. */
+/**
+ * Loads recorded events; null when no recording exists for the repo or it is
+ * empty/malformed. A `.json` recording wins over a legacy `.jsonl` log.
+ */
 export async function loadReplayEvents(
   repo: string,
   replayDir: string = resolveReplayDir(),
 ): Promise<ResurrectionEvent[] | null> {
+  const recording = await loadRecording(replayDir, repo);
+  if (recording !== null) return recording.events;
+  return loadLegacyEvents(repo, replayDir);
+}
+
+async function loadLegacyEvents(repo: string, replayDir: string): Promise<ResurrectionEvent[] | null> {
   let raw: string;
   try {
     raw = await readFile(path.join(replayDir, replayFileName(repo)), 'utf8');

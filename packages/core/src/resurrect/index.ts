@@ -30,3 +30,5 @@ export { planDeterministicFixes } from './deterministic-fixes.js';
 export { filterSecrets } from './secret-filter.js';
 export { computeStatus } from './status-from-runs.js';
 export { replayWithTiming, DEFAULT_REPLAY_MAX_MS } from './replay-timing.js';
+export { parseRecording, serializeRecording } from './recording.js';
+export type { Recording, RecordedResult } from './recording.js';

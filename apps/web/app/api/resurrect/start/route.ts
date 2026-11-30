@@ -17,7 +17,8 @@ export async function POST(request: Request): Promise<NextResponse> {
   if (!isValidRepo(repo)) {
     return NextResponse.json({ error: 'Invalid repo: expected owner/name.' }, { status: 400 });
   }
-  if (typeof b['autopsyReport'] !== 'object' || b['autopsyReport'] === null) {
+  const replay = b['replay'] === true;
+  if (!replay && (typeof b['autopsyReport'] !== 'object' || b['autopsyReport'] === null)) {
     return NextResponse.json({ error: 'Missing autopsyReport.' }, { status: 400 });
   }
 
@@ -26,7 +27,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     upstream = await fetch(`${workerUrl()}/start`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ repo, autopsyReport: b['autopsyReport'] }),
+      body: JSON.stringify(replay ? { repo, replay: true } : { repo, autopsyReport: b['autopsyReport'] }),
       cache: 'no-store',
     });
   } catch {
@@ -36,7 +37,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   const data: unknown = await upstream.json().catch(() => null);
   const rec = (typeof data === 'object' && data !== null ? data : {}) as Record<string, unknown>;
   if (!upstream.ok) {
-    const status = upstream.status === 400 || upstream.status === 429 ? upstream.status : 502;
+    const status = upstream.status === 400 || upstream.status === 404 || upstream.status === 429 ? upstream.status : 502;
     const error = typeof rec['error'] === 'string' ? rec['error'] : 'Worker rejected the request.';
     return NextResponse.json({ error }, { status });
   }

@@ -35,6 +35,8 @@ export interface JobOpts {
   autopsyReport: AutopsyReport;
   /** Root work dir (`WORK_DIR`); the job uses `<workDir>/<jobId>`. */
   workDir: string;
+  /** Where `resurrected` recordings are written; defaults to `REPLAY_DIR` / `fixtures/replays`. */
+  replayDir?: string;
 }
 
 export interface JobContext {

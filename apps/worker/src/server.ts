@@ -1,4 +1,4 @@
-/** HTTP server: POST /start, GET /events/:jobId (SSE), GET /result/:jobId. */
+/** HTTP server: POST /start, GET /events/:jobId (SSE), GET /result/:jobId, GET /recordings/:owner/:name. */
 
 import { randomUUID } from 'node:crypto';
 import http from 'node:http';
@@ -10,7 +10,8 @@ import { readEvents } from './event-log.js';
 import { GitPatchApplier } from './git/patch-applier.js';
 import { GitRepoCloner } from './git/repo-cloner.js';
 import { runJob } from './job-runner.js';
-import { loadReplayEvents, replayJob } from './replay.js';
+import { loadReplayEvents, replayJob, resolveReplayDir } from './replay.js';
+import { hasRecording } from './replay-recording.js';
 import type { JobDeps } from './stages/types.js';
 import { isValidRepo, JobValidationError } from './validate-repo.js';
 
@@ -137,12 +138,18 @@ export function createServer(opts: ServerOpts): http.Server {
     if (typeof repo !== 'string' || !isValidRepo(repo)) {
       return sendJson(res, 400, { error: 'Invalid repo: expected owner/name.' });
     }
+    // `replay: true` explicitly plays the stored recording; it needs no report.
+    const wantsReplay = b['replay'] === true;
     const report = b['autopsyReport'];
-    if (!isAutopsyReport(report)) {
+    if (!wantsReplay && !isAutopsyReport(report)) {
       return sendJson(res, 400, { error: 'Invalid autopsyReport.' });
     }
 
-    const recorded = opts.replayMode ? await loadReplayEvents(repo, opts.replayDir) : null;
+    const recorded =
+      opts.replayMode || wantsReplay ? await loadReplayEvents(repo, opts.replayDir) : null;
+    if (wantsReplay && recorded === null) {
+      return sendJson(res, 404, { error: 'No recording for this repository.' });
+    }
     if (recorded === null && liveRunning >= maxLive) {
       return sendJson(res, 429, { error: 'Too many live resurrections in progress. Try again shortly.' });
     }
@@ -166,7 +173,13 @@ export function createServer(opts: ServerOpts): http.Server {
       void (async () => {
         try {
           for await (const event of runJob(
-            { jobId, repo, autopsyReport: report, workDir: opts.workDir },
+            {
+              jobId,
+              repo,
+              autopsyReport: report as AutopsyReport,
+              workDir: opts.workDir,
+              ...(opts.replayDir !== undefined ? { replayDir: opts.replayDir } : {}),
+            },
             opts.deps,
           )) {
             publish(job, event);
@@ -224,6 +237,12 @@ export function createServer(opts: ServerOpts): http.Server {
     sendJson(res, 200, result);
   }
 
+  async function handleRecording(repo: string, res: http.ServerResponse): Promise<void> {
+    const found = await hasRecording(opts.replayDir ?? resolveReplayDir(), repo);
+    if (!found) return sendJson(res, 404, { error: 'No recording.' });
+    sendJson(res, 200, { repo, recorded: true });
+  }
+
   return http.createServer((req, res) => {
     void (async () => {
       try {
@@ -234,6 +253,12 @@ export function createServer(opts: ServerOpts): http.Server {
         }
         const method = req.method ?? 'GET';
         if (method === 'POST' && url.pathname === '/start') return await handleStart(req, res);
+        const rec = /^\/recordings\/([^/]+)\/([^/]+)$/.exec(url.pathname);
+        if (method === 'GET' && rec) {
+          const repo = `${rec[1] ?? ''}/${rec[2] ?? ''}`;
+          if (!isValidRepo(repo)) return sendJson(res, 400, { error: 'Invalid repo: expected owner/name.' });
+          return await handleRecording(repo, res);
+        }
         const m = /^\/(events|result)\/([^/]+)$/.exec(url.pathname);
         if (method === 'GET' && m) {
           const jobId = m[2] ?? '';

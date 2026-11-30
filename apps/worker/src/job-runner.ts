@@ -14,6 +14,8 @@ import type {
   TestRunResult,
 } from '@repo-necromancer/core/types';
 import { appendEvent } from './event-log.js';
+import { resolveReplayDir } from './replay.js';
+import { writeRecording } from './replay-recording.js';
 import { diffAgainstTree, stageAll, writeTree } from './git/git-snapshots.js';
 import { runBaselineStage } from './stages/baseline-stage.js';
 import { runCloneStage } from './stages/clone-stage.js';
@@ -85,6 +87,7 @@ export function runJob(opts: JobOpts, deps: JobDeps): AsyncIterable<Resurrection
   };
   const now = deps.now ?? (() => new Date());
   const queue = new EventQueue();
+  const recorded: ResurrectionEvent[] = [];
   let logChain: Promise<void> = Promise.resolve();
 
   const emit = (
@@ -100,6 +103,7 @@ export function runJob(opts: JobOpts, deps: JobDeps): AsyncIterable<Resurrection
       timestamp: now().toISOString(),
     };
     if (data !== undefined) event.data = data;
+    recorded.push(event);
     queue.push(event);
     logChain = logChain
       .then(() => appendEvent(jobDir, event))
@@ -130,12 +134,37 @@ export function runJob(opts: JobOpts, deps: JobDeps): AsyncIterable<Resurrection
       emitResult(result, emit);
     } finally {
       await cleanup(ctx, workDir);
+      await persistRecording(ctx.repo, recorded, opts.replayDir, now);
       await logChain;
       queue.close();
     }
   })();
 
   return queue;
+}
+
+/** REQ-D2.1: only a `resurrected` job is recorded; failures are logged, never thrown. */
+async function persistRecording(
+  repo: string,
+  events: ResurrectionEvent[],
+  replayDir: string | undefined,
+  now: () => Date,
+): Promise<void> {
+  try {
+    const last = events[events.length - 1];
+    const result = last?.stage === 'result' ? last.data?.['result'] : undefined;
+    if (typeof result !== 'object' || result === null) return;
+    const record = result as Record<string, unknown>;
+    if (record['status'] !== 'resurrected') return;
+    await writeRecording(replayDir ?? resolveReplayDir(), {
+      repo,
+      recordedAt: now().toISOString(),
+      events,
+      result: record,
+    });
+  } catch (err) {
+    console.error('[worker] writing recording failed:', err instanceof Error ? err.message : err);
+  }
 }
 
 async function pipeline(

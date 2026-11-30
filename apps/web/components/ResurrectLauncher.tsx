@@ -9,9 +9,14 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { parseStoredReport, reportStorageKey } from '@repo-necromancer/core/report-handoff';
+import { RecordedReplayLink } from './RecordedReplayLink';
 import { ResurrectPage } from './ResurrectPage';
 
 type StartResult = { jobId: string } | { error: string };
+
+async function startReplay(repo: string): Promise<StartResult> {
+  return postStart({ repo, replay: true });
+}
 
 async function startJob(repo: string): Promise<StartResult> {
   const key = reportStorageKey(repo);
@@ -26,11 +31,15 @@ async function startJob(repo: string): Promise<StartResult> {
   if (report === null) {
     return { error: 'No autopsy report found for this repository. Run the autopsy first, then press Resurrect.' };
   }
+  return postStart({ repo, autopsyReport: report });
+}
+
+async function postStart(payload: Record<string, unknown>): Promise<StartResult> {
   try {
     const res = await fetch('/api/resurrect/start', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ repo, autopsyReport: report }),
+      body: JSON.stringify(payload),
     });
     const data: unknown = await res.json().catch(() => null);
     const rec = (typeof data === 'object' && data !== null ? data : {}) as Record<string, unknown>;
@@ -43,14 +52,14 @@ async function startJob(repo: string): Promise<StartResult> {
   }
 }
 
-export function ResurrectLauncher({ repo }: { repo: string }) {
+export function ResurrectLauncher({ repo, replay = false }: { repo: string; replay?: boolean }) {
   const [result, setResult] = useState<StartResult | null>(null);
   // The ref keeps a single start per mount even under React StrictMode's
   // double-invoked effects (the stored report is consumed on the first read).
   const started = useRef<Promise<StartResult> | null>(null);
 
   useEffect(() => {
-    started.current ??= startJob(repo);
+    started.current ??= replay ? startReplay(repo) : startJob(repo);
     let live = true;
     void started.current.then((r) => {
       if (live) setResult(r);
@@ -58,12 +67,12 @@ export function ResurrectLauncher({ repo }: { repo: string }) {
     return () => {
       live = false;
     };
-  }, [repo]);
+  }, [repo, replay]);
 
   if (result === null) {
     return (
       <div className="min-h-screen bg-stone-950 text-stone-100 p-8">
-        <p role="status">Starting the ritual…</p>
+        <p role="status">{replay ? 'Replaying the recorded ritual…' : 'Starting the ritual…'}</p>
       </div>
     );
   }
@@ -76,8 +85,18 @@ export function ResurrectLauncher({ repo }: { repo: string }) {
         <Link href={`/autopsy?repo=${encodeURIComponent(repo)}`} className="text-purple-400 underline">
           Back to the autopsy
         </Link>
+        {!replay && <RecordedReplayLink repo={repo} />}
       </div>
     );
   }
-  return <ResurrectPage repo={repo} jobId={result.jobId} />;
+  return (
+    <>
+      <ResurrectPage repo={repo} jobId={result.jobId} />
+      {!replay && (
+        <div className="bg-stone-950 px-8 pb-8">
+          <RecordedReplayLink repo={repo} />
+        </div>
+      )}
+    </>
+  );
 }

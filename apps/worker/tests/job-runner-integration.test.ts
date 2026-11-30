@@ -90,14 +90,19 @@ function resultOf(events: ResurrectionEvent[]): ResurrectionResult {
 }
 
 let workDir: string;
+let replayDir: string;
 
 beforeEach(async () => {
   vi.stubEnv('LLM_PROVIDER', 'none');
+  // Keep recordings out of the committed fixtures/replays directory.
+  replayDir = await mkdtemp(path.join(os.tmpdir(), 'necro-job-replays-'));
+  vi.stubEnv('REPLAY_DIR', replayDir);
   workDir = await mkdtemp(path.join(os.tmpdir(), 'necro-job-test-'));
 });
 afterEach(async () => {
   vi.unstubAllEnvs();
   await rm(workDir, { recursive: true, force: true });
+  await rm(replayDir, { recursive: true, force: true });
 });
 
 function deps(sandbox: SandboxRunner, gen: JobDeps['generateFixDiff']): JobDeps {
