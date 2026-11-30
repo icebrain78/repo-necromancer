@@ -6,25 +6,8 @@ import {
   buildFixDiffUserContent,
   stripDiffFences,
 } from './fix-diff-prompt.js';
-
-/** Stable system prompt for autopsy narrative, sent with prompt-caching enabled. */
-const NARRATIVE_SYSTEM_PROMPT =
-  'You are a spooky but factual coroner examining dead GitHub repositories. ' +
-  'Write a 3–5 sentence report using only the structured findings provided. ' +
-  'Never invent package names, version numbers, or dates. ' +
-  'Use atmospheric but professional language.';
-
-/**
- * Stable system prompt for the product summary polish pass (REQ-S5.1 / REQ-S5.3).
- * Sent with `cache_control: { type: "ephemeral" }` so repeated calls benefit
- * from prompt caching. This prompt never receives secrets or file contents
- * beyond the README excerpt (REQ-S6.3).
- */
-const POLISH_SYSTEM_PROMPT =
-  'You are a technical writer helping document a GitHub repository. ' +
-  'Rewrite the following product summary paragraph to be clear and engaging. ' +
-  'Keep it to 2–4 sentences. ' +
-  'Use only the information provided; do not invent features, version numbers, or facts.';
+import { NARRATIVE_SYSTEM_PROMPT } from './narrative-prompt.js';
+import { POLISH_SYSTEM_PROMPT } from './polish-prompt.js';
 
 /**
  * LLM provider that calls the Anthropic Claude Messages API.
@@ -138,14 +121,15 @@ export class AnthropicProvider implements LlmProvider {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const data = (await response.json()) as Record<string, any>;
 
-    // Log cache token usage per REQ-S5.3 / tech steering
-    const usage = data['usage'] as Record<string, number> | undefined;
-    if (usage) {
-      console.log(
-        `[anthropic] cache_creation_input_tokens=${usage['cache_creation_input_tokens'] ?? 0}` +
-        ` cache_read_input_tokens=${usage['cache_read_input_tokens'] ?? 0}`,
-      );
-    }
+    // One log line per call with all token counts (tech steering)
+    const usage = (data['usage'] ?? {}) as Record<string, number | undefined>;
+    console.log(
+      `[anthropic] model=${this.model}` +
+      ` input_tokens=${usage['input_tokens'] ?? 0}` +
+      ` output_tokens=${usage['output_tokens'] ?? 0}` +
+      ` cache_creation_input_tokens=${usage['cache_creation_input_tokens'] ?? 0}` +
+      ` cache_read_input_tokens=${usage['cache_read_input_tokens'] ?? 0}`,
+    );
 
     // Extract the first text content block
     const content = data['content'] as Array<Record<string, unknown>> | undefined;

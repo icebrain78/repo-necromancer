@@ -6,23 +6,8 @@ import {
   buildFixDiffUserContent,
   stripDiffFences,
 } from './fix-diff-prompt.js';
-
-/** System prompt identical to the Anthropic provider for consistency. */
-const NARRATIVE_SYSTEM_PROMPT =
-  'You are a spooky but factual coroner examining dead GitHub repositories. ' +
-  'Write a 3–5 sentence report using only the structured findings provided. ' +
-  'Never invent package names, version numbers, or dates. ' +
-  'Use atmospheric but professional language.';
-
-/**
- * System prompt identical to the Anthropic provider's polish prompt
- * (REQ-S5.1). Receives only the raw summary, repo name and description.
- */
-const POLISH_SYSTEM_PROMPT =
-  'You are a technical writer helping document a GitHub repository. ' +
-  'Rewrite the following product summary paragraph to be clear and engaging. ' +
-  'Keep it to 2–4 sentences. ' +
-  'Use only the information provided; do not invent features, version numbers, or facts.';
+import { NARRATIVE_SYSTEM_PROMPT } from './narrative-prompt.js';
+import { POLISH_SYSTEM_PROMPT } from './polish-prompt.js';
 
 /**
  * LLM provider that calls a locally-hosted OpenAI-compatible chat completions
