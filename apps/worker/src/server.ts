@@ -3,7 +3,7 @@
 import { randomUUID } from 'node:crypto';
 import http from 'node:http';
 import path from 'node:path';
-import { generateFixDiff } from '@repo-necromancer/core/llm';
+import { generateFixDiff, setLlmUsageListener } from '@repo-necromancer/core/llm';
 import type { AutopsyReport, ResurrectionEvent } from '@repo-necromancer/core/types';
 import { DockerSandboxRunner } from './docker/sandbox-runner.js';
 import { readEvents } from './event-log.js';
@@ -13,6 +13,7 @@ import { runJob } from './job-runner.js';
 import { loadReplayEvents, replayJob, resolveReplayDir } from './replay.js';
 import { loadRecording } from './replay-recording.js';
 import type { JobDeps } from './stages/types.js';
+import { LIMIT_MESSAGES, type UsageCounter } from './usage-counter.js';
 import { isValidRepo, JobValidationError } from './validate-repo.js';
 
 const MAX_BODY_BYTES = 1_000_000;
@@ -29,6 +30,8 @@ export interface ServerOpts {
   /** Max concurrent live jobs (rate limit); default 2. */
   maxLiveJobs?: number;
   deps: JobDeps;
+  /** Daily cost guards; when omitted no daily limits apply. */
+  usage?: UsageCounter;
 }
 
 interface Job {
@@ -39,12 +42,28 @@ interface Job {
   done: boolean;
 }
 
-export function defaultDeps(): JobDeps {
+/**
+ * Production collaborators. With `usage`, every billed LLM request is counted
+ * and the fix loop gets no diff (so it stops) once the daily budget is spent.
+ */
+export function defaultDeps(usage?: UsageCounter): JobDeps {
+  if (usage !== undefined) {
+    setLlmUsageListener((u) => usage.recordLlmCall(u));
+  }
   return {
     cloner: new GitRepoCloner(),
     sandbox: new DockerSandboxRunner(),
     patcher: new GitPatchApplier(),
-    generateFixDiff,
+    generateFixDiff:
+      usage === undefined
+        ? generateFixDiff
+        : async (context) => {
+            if (!usage.canCallLlm()) {
+              console.warn('[worker] daily LLM call limit reached; skipping fix request');
+              return '';
+            }
+            return generateFixDiff(context);
+          },
   };
 }
 
@@ -150,6 +169,12 @@ export function createServer(opts: ServerOpts): http.Server {
     if (wantsReplay && recorded === null) {
       return sendJson(res, 404, { error: 'No recording for this repository.' });
     }
+    if (recorded === null && opts.usage !== undefined) {
+      const hit = opts.usage.checkLive();
+      if (hit !== null) {
+        return sendJson(res, 429, { error: LIMIT_MESSAGES[hit], code: 'daily-limit', limit: hit });
+      }
+    }
     if (recorded === null && liveRunning >= maxLive) {
       return sendJson(res, 429, { error: 'Too many live resurrections in progress. Try again shortly.' });
     }
@@ -170,6 +195,7 @@ export function createServer(opts: ServerOpts): http.Server {
         .finally(() => finish(job));
     } else {
       liveRunning++;
+      opts.usage?.recordRun();
       void (async () => {
         try {
           for await (const event of runJob(

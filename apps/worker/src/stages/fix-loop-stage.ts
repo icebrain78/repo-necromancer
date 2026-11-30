@@ -12,7 +12,14 @@ import { gatherRelevantFiles } from './gather-files.js';
 import { isGreen, runInstallAndTest } from './run-in-sandbox.js';
 import type { EmitFn, JobContext } from './types.js';
 
-export const MAX_FIX_ITERATIONS = 5;
+export const DEFAULT_MAX_FIX_ITERATIONS = 3;
+
+/** `MAX_FIX_ITERATIONS` env (positive integer), default 3. */
+export function resolveMaxFixIterations(env: NodeJS.ProcessEnv = process.env): number {
+  const raw = env['MAX_FIX_ITERATIONS'];
+  const n = raw === undefined || raw.trim() === '' ? NaN : Number(raw);
+  return Number.isInteger(n) && n > 0 ? n : DEFAULT_MAX_FIX_ITERATIONS;
+}
 /** Consecutive iterations with an unchanged failure signature before stopping. */
 export const NO_PROGRESS_LIMIT = 2;
 
@@ -42,18 +49,21 @@ export interface FixLoopArgs {
   generateFixDiff: (context: FixDiffContext) => Promise<string>;
   startRun: TestRunResult;
   emit: EmitFn;
+  /** Overrides the `MAX_FIX_ITERATIONS` env value. */
+  maxIterations?: number;
 }
 
-/** LLM-driven diff loop (REQ-R4); at most `MAX_FIX_ITERATIONS` iterations. */
+/** LLM-driven diff loop (REQ-R4); at most `maxIterations` iterations. */
 export async function runFixLoopStage(args: FixLoopArgs): Promise<FixLoopOutcome> {
   const { ctx, sandbox, patcher, generateFixDiff, emit } = args;
+  const maxIterations = args.maxIterations ?? resolveMaxFixIterations();
   const fixes: Fix[] = [];
   const history: string[] = [];
   let lastRun = args.startRun;
   let prevSig = failureSignature(lastRun);
   let stagnant = 0;
 
-  emit('fix-loop', `Raising the dead: up to ${MAX_FIX_ITERATIONS} patch attempts...`, {
+  emit('fix-loop', `Raising the dead: up to ${maxIterations} patch attempts...`, {
     state: 'start',
   });
 
@@ -68,7 +78,7 @@ export async function runFixLoopStage(args: FixLoopArgs): Promise<FixLoopOutcome
     return outcome;
   };
 
-  for (let iteration = 1; iteration <= MAX_FIX_ITERATIONS; iteration++) {
+  for (let iteration = 1; iteration <= maxIterations; iteration++) {
     const relevantFiles = await gatherRelevantFiles(ctx.repoDir, lastRun.outputTail);
     const context: FixDiffContext = {
       failingOutput: lastRun.outputTail,
@@ -168,5 +178,5 @@ export async function runFixLoopStage(args: FixLoopArgs): Promise<FixLoopOutcome
     if (stagnant >= NO_PROGRESS_LIMIT) return finish('no progress', false);
   }
 
-  return finish(`iteration limit reached (${MAX_FIX_ITERATIONS})`, false);
+  return finish(`iteration limit reached (${maxIterations})`, false);
 }

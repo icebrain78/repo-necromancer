@@ -8,6 +8,7 @@ import {
 } from './fix-diff-prompt.js';
 import { NARRATIVE_SYSTEM_PROMPT, NARRATIVE_MAX_TOKENS } from './narrative-prompt.js';
 import { POLISH_SYSTEM_PROMPT } from './polish-prompt.js';
+import { reportLlmUsage } from './usage.js';
 
 const FIX_DIFF_MAX_TOKENS = 16000;
 const DIFF_ONLY_INSTRUCTION =
@@ -170,6 +171,13 @@ export class AnthropicProvider implements LlmProvider {
       ` cache_read_input_tokens=${usage['cache_read_input_tokens'] ?? 0}` +
       ` stop_reason=${stopReason ?? 'unknown'} content_blocks=[${blockTypes}]`,
     );
+
+    reportLlmUsage({
+      inputTokens: usage['input_tokens'] ?? 0,
+      outputTokens: usage['output_tokens'] ?? 0,
+      cacheCreationInputTokens: usage['cache_creation_input_tokens'] ?? 0,
+      cacheReadInputTokens: usage['cache_read_input_tokens'] ?? 0,
+    });
 
     if (stopReason === 'max_tokens') {
       console.warn(

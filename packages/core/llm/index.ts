@@ -6,6 +6,8 @@ import { AnthropicProvider } from './anthropic-provider.js';
 import { LocalProvider } from './local-provider.js';
 
 export type { LlmProvider, LlmConfig, FixDiffContext } from './types.js';
+export { setLlmUsageListener, reportLlmUsage } from './usage.js';
+export type { LlmUsage } from './usage.js';
 export { NoneProvider, buildNarrative } from './none-provider.js';
 
 /**

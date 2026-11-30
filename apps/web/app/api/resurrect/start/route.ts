@@ -39,7 +39,8 @@ export async function POST(request: Request): Promise<NextResponse> {
   if (!upstream.ok) {
     const status = upstream.status === 400 || upstream.status === 404 || upstream.status === 429 ? upstream.status : 502;
     const error = typeof rec['error'] === 'string' ? rec['error'] : 'Worker rejected the request.';
-    return NextResponse.json({ error }, { status });
+    const code = rec['code'] === 'daily-limit' ? 'daily-limit' : undefined;
+    return NextResponse.json(code ? { error, code } : { error }, { status });
   }
   if (typeof rec['jobId'] !== 'string') {
     return NextResponse.json({ error: 'Worker returned no jobId.' }, { status: 502 });

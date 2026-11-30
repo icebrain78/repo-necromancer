@@ -65,6 +65,9 @@ pnpm --filter ./apps/web exec next build
 | `REPLAY_MODE` | worker | `1` serves recordings when one exists | off |
 | `REPLAY_DIR` | worker | Directory for recordings (read and written) | `fixtures/replays` |
 | `WORK_DIR` | worker | Job work directory, must be outside the checkout | `<os tmpdir>/repo-necromancer-work` |
+| `LIVE_RUNS_PER_DAY` | worker | Max live resurrections per UTC day (counters in `WORK_DIR/usage.json`) | `5` |
+| `LLM_CALLS_PER_DAY` | worker | Max billed LLM requests per UTC day | `25` |
+| `MAX_FIX_ITERATIONS` | worker | Max LLM patch attempts per job | `3` |
 | `LLM_PROVIDER` | core | `anthropic`, `local` or `none` | `none` |
 | `ANTHROPIC_API_KEY` | core | Claude API key (`anthropic` provider) | unset |
 | `ANTHROPIC_MODEL` | core | Claude model name | `claude-3-5-haiku-20241022` |

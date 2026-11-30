@@ -12,7 +12,7 @@ import { parseStoredReport, reportStorageKey } from '@repo-necromancer/core/repo
 import { RecordedReplayLink } from './RecordedReplayLink';
 import { ResurrectPage } from './ResurrectPage';
 
-type StartResult = { jobId: string } | { error: string };
+type StartResult = { jobId: string } | { error: string; limited?: boolean };
 
 async function startReplay(repo: string): Promise<StartResult> {
   return postStart({ repo, replay: true });
@@ -44,7 +44,10 @@ async function postStart(payload: Record<string, unknown>): Promise<StartResult>
     const data: unknown = await res.json().catch(() => null);
     const rec = (typeof data === 'object' && data !== null ? data : {}) as Record<string, unknown>;
     if (!res.ok || typeof rec['jobId'] !== 'string') {
-      return { error: typeof rec['error'] === 'string' ? rec['error'] : 'The ritual failed to start.' };
+      return {
+        error: typeof rec['error'] === 'string' ? rec['error'] : 'The ritual failed to start.',
+        ...(rec['code'] === 'daily-limit' ? { limited: true } : {}),
+      };
     }
     return { jobId: rec['jobId'] };
   } catch {
@@ -82,10 +85,11 @@ export function ResurrectLauncher({ repo, replay = false }: { repo: string; repl
         <p role="alert" className="text-red-400">
           {result.error}
         </p>
-        <Link href={`/autopsy?repo=${encodeURIComponent(repo)}`} className="text-purple-400 underline">
+        {result.limited && !replay && <RecordedReplayLink repo={repo} />}
+        <Link href={`/autopsy?repo=${encodeURIComponent(repo)}`} className="block text-purple-400 underline">
           Back to the autopsy
         </Link>
-        {!replay && <RecordedReplayLink repo={repo} />}
+        {!result.limited && !replay && <RecordedReplayLink repo={repo} />}
       </div>
     );
   }
