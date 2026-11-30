@@ -1,0 +1,284 @@
+{
+  "repo": "juampi92/auto-updater",
+  "recordedAt": "2026-11-30T02:14:53.001Z",
+  "events": [
+    {
+      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "repo": "juampi92/auto-updater",
+      "stage": "clone",
+      "message": "Digging up juampi92/auto-updater...",
+      "timestamp": "2026-11-30T02:14:42.035Z",
+      "data": {
+        "state": "start"
+      }
+    },
+    {
+      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "repo": "juampi92/auto-updater",
+      "stage": "clone",
+      "message": "Cloned juampi92/auto-updater.",
+      "timestamp": "2026-11-30T02:14:42.738Z",
+      "data": {
+        "state": "done"
+      }
+    },
+    {
+      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "repo": "juampi92/auto-updater",
+      "stage": "baseline",
+      "message": "Checking for a pulse: npm install && npm test...",
+      "timestamp": "2026-11-30T02:14:42.738Z",
+      "data": {
+        "state": "start"
+      }
+    },
+    {
+      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "repo": "juampi92/auto-updater",
+      "stage": "baseline",
+      "message": "Baseline: 19 passing, 2 failing (exit 2).",
+      "timestamp": "2026-11-30T02:14:47.515Z",
+      "data": {
+        "state": "done",
+        "run": {
+          "exitCode": 2,
+          "durationMs": 4776,
+          "counts": {
+            "pass": 19,
+            "fail": 2
+          },
+          "outputTail": "npm warn deprecated to-iso-string@0.0.2: to-iso-string has been deprecated, use @segment/to-iso-string instead.\nnpm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\nnpm warn deprecated mkdirp@0.5.1: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated mkdirp@0.3.0: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated jade@0.26.3: Jade has been renamed to pug, please install the latest version of pug instead of jade\n\nadded 26 packages, and audited 27 packages in 3s\n\n10 vulnerabilities (1 moderate, 5 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (247ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    1) should have the file\n\r    2) should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  19 passing (766ms)\n  2 failing\n\n  1) Fire Commands: Extract should have the file:\n\n      AssertionError: expected false to be true\n      + expected - actual\n\n      -false\n      +true\n      \n      at Assertion.fail (node_modules/should/lib/assertion.js:180:17)\n      at prop.value (node_modules/should/lib/assertion.js:65:17)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:61:42)\n      at process.processImmediate (node:internal/timers:484:21)\n\n  2) Fire Commands: Extract should remove the update file:\n     Error: ENOENT: no such file or directory, unlink 'test/assets/updatedfile.js'\n      at Object.unlinkSync (node:fs:1948:11)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:65:8)\n      at process.processImmediate (node:internal/timers:484:21)\n\n\n\n"
+        },
+        "green": false
+      }
+    },
+    {
+      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "repo": "juampi92/auto-updater",
+      "stage": "upgrade",
+      "message": "Applying up to 4 deterministic fix(es)...",
+      "timestamp": "2026-11-30T02:14:47.529Z",
+      "data": {
+        "state": "start",
+        "planned": 4
+      }
+    },
+    {
+      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "repo": "juampi92/auto-updater",
+      "stage": "upgrade",
+      "message": "Applied: Add engines.node >=22 and .nvmrc targeting Node 22 LTS",
+      "timestamp": "2026-11-30T02:14:47.543Z",
+      "data": {
+        "state": "progress",
+        "fix": {
+          "kind": "deterministic",
+          "description": "Add engines.node >=22 and .nvmrc targeting Node 22 LTS",
+          "filesTouched": [
+            "package.json",
+            ".nvmrc"
+          ],
+          "diff": "diff --git a/.nvmrc b/.nvmrc\nnew file mode 100644\nindex 0000000..2bd5a0a\n--- /dev/null\n+++ b/.nvmrc\n@@ -0,0 +1 @@\n+22\ndiff --git a/package.json b/package.json\nindex 7bb1bdc..d5a5370 100644\n--- a/package.json\n+++ b/package.json\n@@ -26,7 +26,7 @@\n   },\n   \"license\": \"GPL-2.0\",\n   \"engines\": {\n-    \"node\": \"*\"\n+    \"node\": \">=22\"\n   },\n   \"devDependencies\": {\n     \"mocha\": \"^2.2.5\",\n"
+        }
+      }
+    },
+    {
+      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "repo": "juampi92/auto-updater",
+      "stage": "upgrade",
+      "message": "Still red after this fix.",
+      "timestamp": "2026-11-30T02:14:49.673Z",
+      "data": {
+        "state": "progress",
+        "run": {
+          "exitCode": 2,
+          "durationMs": 2125,
+          "counts": {
+            "pass": 19,
+            "fail": 2
+          },
+          "outputTail": "\nup to date, audited 27 packages in 823ms\n\n10 vulnerabilities (1 moderate, 5 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (207ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    1) should have the file\n\r    2) should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  19 passing (286ms)\n  2 failing\n\n  1) Fire Commands: Extract should have the file:\n\n      AssertionError: expected false to be true\n      + expected - actual\n\n      -false\n      +true\n      \n      at Assertion.fail (node_modules/should/lib/assertion.js:180:17)\n      at prop.value (node_modules/should/lib/assertion.js:65:17)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:61:42)\n      at process.processImmediate (node:internal/timers:484:21)\n\n  2) Fire Commands: Extract should remove the update file:\n     Error: ENOENT: no such file or directory, unlink 'test/assets/updatedfile.js'\n      at Object.unlinkSync (node:fs:1948:11)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:65:8)\n      at process.processImmediate (node:internal/timers:484:21)\n\n\n\n"
+        },
+        "green": false
+      }
+    },
+    {
+      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "repo": "juampi92/auto-updater",
+      "stage": "upgrade",
+      "message": "Applied: Bump 'adm-zip' to latest version 0.6.1",
+      "timestamp": "2026-11-30T02:14:49.687Z",
+      "data": {
+        "state": "progress",
+        "fix": {
+          "kind": "deterministic",
+          "description": "Bump 'adm-zip' to latest version 0.6.1",
+          "filesTouched": [
+            "package.json"
+          ],
+          "diff": "diff --git a/package.json b/package.json\nindex d5a5370..ba84509 100644\n--- a/package.json\n+++ b/package.json\n@@ -8,7 +8,7 @@\n   },\n   \"main\": \"./auto-updater\",\n   \"dependencies\": {\n-    \"adm-zip\": \"^0.4.7\",\n+    \"adm-zip\": \"^0.6.1\",\n     \"node-promise\": \"^0.5.12\",\n     \"underscore\": \"^1.8.3\"\n   },\n"
+        }
+      }
+    },
+    {
+      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "repo": "juampi92/auto-updater",
+      "stage": "upgrade",
+      "message": "Green after this fix.",
+      "timestamp": "2026-11-30T02:14:52.211Z",
+      "data": {
+        "state": "progress",
+        "run": {
+          "exitCode": 0,
+          "durationMs": 2519,
+          "counts": {
+            "pass": 21,
+            "fail": 0
+          },
+          "outputTail": "\nchanged 1 package, and audited 27 packages in 1s\n\n9 vulnerabilities (1 moderate, 4 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (203ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    ✓ should have the file\n\r    ✓ should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  21 passing (295ms)\n\n"
+        },
+        "green": true
+      }
+    },
+    {
+      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "repo": "juampi92/auto-updater",
+      "stage": "upgrade",
+      "message": "Deterministic fixes brought the build back.",
+      "timestamp": "2026-11-30T02:14:52.211Z",
+      "data": {
+        "state": "done",
+        "green": true,
+        "fixesApplied": 2
+      }
+    },
+    {
+      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "repo": "juampi92/auto-updater",
+      "stage": "result",
+      "message": "Assembling the autopsy of the resurrection...",
+      "timestamp": "2026-11-30T02:14:52.211Z",
+      "data": {
+        "state": "start"
+      }
+    },
+    {
+      "jobId": "1f5190dc-673d-4c05-a719-fe668d773a28",
+      "repo": "juampi92/auto-updater",
+      "stage": "result",
+      "message": "It lives! green after deterministic fixes",
+      "timestamp": "2026-11-30T02:14:52.974Z",
+      "data": {
+        "state": "done",
+        "result": {
+          "repo": "juampi92/auto-updater",
+          "status": "resurrected",
+          "stopReason": "green after deterministic fixes",
+          "baseline": {
+            "exitCode": 2,
+            "durationMs": 4776,
+            "counts": {
+              "pass": 19,
+              "fail": 2
+            },
+            "outputTail": "npm warn deprecated to-iso-string@0.0.2: to-iso-string has been deprecated, use @segment/to-iso-string instead.\nnpm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\nnpm warn deprecated mkdirp@0.5.1: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated mkdirp@0.3.0: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated jade@0.26.3: Jade has been renamed to pug, please install the latest version of pug instead of jade\n\nadded 26 packages, and audited 27 packages in 3s\n\n10 vulnerabilities (1 moderate, 5 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (247ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    1) should have the file\n\r    2) should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  19 passing (766ms)\n  2 failing\n\n  1) Fire Commands: Extract should have the file:\n\n      AssertionError: expected false to be true\n      + expected - actual\n\n      -false\n      +true\n      \n      at Assertion.fail (node_modules/should/lib/assertion.js:180:17)\n      at prop.value (node_modules/should/lib/assertion.js:65:17)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:61:42)\n      at process.processImmediate (node:internal/timers:484:21)\n\n  2) Fire Commands: Extract should remove the update file:\n     Error: ENOENT: no such file or directory, unlink 'test/assets/updatedfile.js'\n      at Object.unlinkSync (node:fs:1948:11)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:65:8)\n      at process.processImmediate (node:internal/timers:484:21)\n\n\n\n"
+          },
+          "final": {
+            "exitCode": 0,
+            "durationMs": 2519,
+            "counts": {
+              "pass": 21,
+              "fail": 0
+            },
+            "outputTail": "\nchanged 1 package, and audited 27 packages in 1s\n\n9 vulnerabilities (1 moderate, 4 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (203ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    ✓ should have the file\n\r    ✓ should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  21 passing (295ms)\n\n"
+          },
+          "fixes": [
+            {
+              "kind": "deterministic",
+              "description": "Add engines.node >=22 and .nvmrc targeting Node 22 LTS",
+              "filesTouched": [
+                "package.json",
+                ".nvmrc"
+              ],
+              "diff": "diff --git a/.nvmrc b/.nvmrc\nnew file mode 100644\nindex 0000000..2bd5a0a\n--- /dev/null\n+++ b/.nvmrc\n@@ -0,0 +1 @@\n+22\ndiff --git a/package.json b/package.json\nindex 7bb1bdc..d5a5370 100644\n--- a/package.json\n+++ b/package.json\n@@ -26,7 +26,7 @@\n   },\n   \"license\": \"GPL-2.0\",\n   \"engines\": {\n-    \"node\": \"*\"\n+    \"node\": \">=22\"\n   },\n   \"devDependencies\": {\n     \"mocha\": \"^2.2.5\",\n"
+            },
+            {
+              "kind": "deterministic",
+              "description": "Bump 'adm-zip' to latest version 0.6.1",
+              "filesTouched": [
+                "package.json"
+              ],
+              "diff": "diff --git a/package.json b/package.json\nindex d5a5370..ba84509 100644\n--- a/package.json\n+++ b/package.json\n@@ -8,7 +8,7 @@\n   },\n   \"main\": \"./auto-updater\",\n   \"dependencies\": {\n-    \"adm-zip\": \"^0.4.7\",\n+    \"adm-zip\": \"^0.6.1\",\n     \"node-promise\": \"^0.5.12\",\n     \"underscore\": \"^1.8.3\"\n   },\n"
+            }
+          ],
+          "diff": "diff --git a/.nvmrc b/.nvmrc\nnew file mode 100644\nindex 0000000..2bd5a0a\n--- /dev/null\n+++ b/.nvmrc\n@@ -0,0 +1 @@\n+22\ndiff --git a/package-lock.json b/package-lock.json\nindex d82c3cc..727b58e 100644\n--- a/package-lock.json\n+++ b/package-lock.json\n@@ -9,7 +9,7 @@\n       \"version\": \"1.0.2\",\n       \"license\": \"GPL-2.0\",\n       \"dependencies\": {\n-        \"adm-zip\": \"^0.4.7\",\n+        \"adm-zip\": \"^0.6.1\",\n         \"node-promise\": \"^0.5.12\",\n         \"underscore\": \"^1.8.3\"\n       },\n@@ -18,16 +18,16 @@\n         \"should\": \"^7.0.4\"\n       },\n       \"engines\": {\n-        \"node\": \"*\"\n+        \"node\": \">=22\"\n       }\n     },\n     \"node_modules/adm-zip\": {\n-      \"version\": \"0.4.16\",\n-      \"resolved\": \"https://registry.npmjs.org/adm-zip/-/adm-zip-0.4.16.tgz\",\n-      \"integrity\": \"sha512-TFi4HBKSGfIKsK5YCkKaaFG2m4PEDyViZmEwof3MTIgzimHLto6muaHVpbrljdIvIrFZzEq/p4nafOeLcYegrg==\",\n+      \"version\": \"0.6.1\",\n+      \"resolved\": \"https://registry.npmjs.org/adm-zip/-/adm-zip-0.6.1.tgz\",\n+      \"integrity\": \"sha512-Xwrja8nx9e5o2N1my4DsKCeKpdrnACyr1wtbPxBDgGzKzKyE9kRtBFA8mWldI+RVlD7CBZNWY/wQ2+ydwOR6kQ==\",\n       \"license\": \"MIT\",\n       \"engines\": {\n-        \"node\": \">=0.3.0\"\n+        \"node\": \">=14.0\"\n       }\n     },\n     \"node_modules/commander\": {\ndiff --git a/package.json b/package.json\nindex 7bb1bdc..ba84509 100644\n--- a/package.json\n+++ b/package.json\n@@ -8,7 +8,7 @@\n   },\n   \"main\": \"./auto-updater\",\n   \"dependencies\": {\n-    \"adm-zip\": \"^0.4.7\",\n+    \"adm-zip\": \"^0.6.1\",\n     \"node-promise\": \"^0.5.12\",\n     \"underscore\": \"^1.8.3\"\n   },\n@@ -26,7 +26,7 @@\n   },\n   \"license\": \"GPL-2.0\",\n   \"engines\": {\n-    \"node\": \"*\"\n+    \"node\": \">=22\"\n   },\n   \"devDependencies\": {\n     \"mocha\": \"^2.2.5\",\n",
+          "kiroPack": {
+            ".kiro/steering/product.md": "---\ninclusion: always\n---\n\n# Product: auto-updater\n\n## Summary\n\nauto-updater — Automatically updates your client version when is outdated by the repository. According to the README: \"Auto-Updater — [![Build Status](https://travis-ci.org/juampi92/auto-updater.svg)](https://travis-ci.org/juampi92/auto-updater)[![Dependencies](https://david-dm.org/juampi92/auto-updater.svg)](https://david-dm.org/juampi92/auto-updater)\". Keywords: auto-updater, automatic, auto, update, updater.\n\n## Description\n\nAutomatically updates your client version when is outdated by the repository\n\n## README excerpt\n\nAuto-Updater — [![Build Status](https://travis-ci.org/juampi92/auto-updater.svg)](https://travis-ci.org/juampi92/auto-updater)[![Dependencies](https://david-dm.org/juampi92/auto-updater.svg)](https://david-dm.org/juampi92/auto-updater)\n\n## Repository\n\n- GitHub: https://github.com/juampi92/auto-updater\n- Keywords: auto-updater, automatic, auto, update, updater\n",
+            ".kiro/steering/tech.md": "---\ninclusion: always\n---\n\n# Tech: auto-updater\n\n## Runtime\n\n- Current Node.js: 22\n- Target Node.js (LTS): 22\n- Package manager: npm\n- Module style: CJS\n- TypeScript: no\n\n## Dependencies\n\n| Package | Declared range | Type |\n|---------|----------------|------|\n| adm-zip | ^0.6.1 | dep |\n| mocha | ^2.2.5 | devDep |\n| node-promise | ^0.5.12 | dep |\n| should | ^7.0.4 | devDep |\n| underscore | ^1.8.3 | dep |\n",
+            ".kiro/steering/structure.md": "---\ninclusion: always\n---\n\n# Structure: auto-updater\n\n## Layout\n\n| Path | Description |\n|------|-------------|\n| test/ | tests |\n\n## Top-level files\n\n.gitignore, .npmignore, .nvmrc, .travis.yml, auto-updater.js, package-lock.json, package.json, README.md, updatedfile.js\n\n## Conventions\n\n- Module style: CJS\n- Language: JavaScript\n- Test framework: mocha\n- Linter: none\n",
+            ".kiro/specs/resurrection/requirements.md": "# Resurrection – Requirements\n\n## Overview\n\nAddress the 5 finding(s) identified in the autopsy report for juampi92/auto-updater.\nFindings are ordered by severity (fatal first).\n\n## Requirements\n\n### REQ-R1 No lockfile found\n\n**Severity**: serious\n**Evidence**: Neither package-lock.json, yarn.lock, nor pnpm-lock.yaml was found at the repo root.\n**Acceptance criterion**: a lockfile (package-lock.json, yarn.lock, or pnpm-lock.yaml) exists at the repo root\n\n### REQ-R2 3 dependencies are behind by one or more major versions\n\n**Severity**: serious\n**Evidence**: adm-zip: ^0.4.7 → 0.6.1, mocha: ^2.2.5 → 12.0.3, should: ^7.0.4 → 13.2.3\n**Acceptance criterion**: all production dependencies are within one major of their latest published version\n\n### REQ-R3 CI configuration is obsolete\n\n**Severity**: minor\n**Evidence**: A .travis.yml file is present but no GitHub Actions workflows were found. Travis CI free tier ended in 2020.\n**Acceptance criterion**: a CI workflow file exists under .github/workflows/\n\n### REQ-R4 10 known vulnerabilities in dependencies\n\n**Severity**: minor\n**Evidence**: 10 LOW across 2 packages\n**Acceptance criterion**: npm audit reports zero critical or high severity vulnerabilities\n\n### REQ-R5 Node.js version could not be determined\n\n**Severity**: minor\n**Evidence**: No engines field, .nvmrc, or .node-version file was found in this repository.\n**Acceptance criterion**: Node.js version is declared in .nvmrc or package.json engines field\n",
+            ".kiro/specs/resurrection/design.md": "# Resurrection – Design\n\n## Overview\n\nEach section below gives a remediation plan for one autopsy finding identified in juampi92/auto-updater.\n\n## REQ-R1: No lockfile found\n\n**Category**: hygiene\n**Fix hint**: Run `npm install`, `yarn`, or `pnpm install` to generate a lockfile and commit it.\n\nApply the following fix: Run `npm install`, `yarn`, or `pnpm install` to generate a lockfile and commit it.. Verify the resolution by running the full test suite inside the worker sandbox under the target Node.js LTS version (see Sandbox and verification below).\n\n## REQ-R2: 3 dependencies are behind by one or more major versions\n\n**Category**: outdated-majors\n**Fix hint**: Review each package's migration guide and update to the latest major version.\n\nApply the following fix: Review each package's migration guide and update to the latest major version.. Verify the resolution by running the full test suite inside the worker sandbox under the target Node.js LTS version (see Sandbox and verification below).\n\n## REQ-R3: CI configuration is obsolete\n\n**Category**: hygiene\n**Fix hint**: Migrate CI to GitHub Actions by adding a workflow file under .github/workflows/.\n\nApply the following fix: Migrate CI to GitHub Actions by adding a workflow file under .github/workflows/.. Verify the resolution by running the full test suite inside the worker sandbox under the target Node.js LTS version (see Sandbox and verification below).\n\n## REQ-R4: 10 known vulnerabilities in dependencies\n\n**Category**: vulnerabilities\n**Fix hint**: Run `npm audit fix` or manually upgrade the affected packages to patched versions.\n\nApply the following fix: Run `npm audit fix` or manually upgrade the affected packages to patched versions.. Verify the resolution by running the full test suite inside the worker sandbox under the target Node.js LTS version (see Sandbox and verification below).\n\n## REQ-R5: Node.js version could not be determined\n\n**Category**: runtime\n**Fix hint**: Add an \"engines\" field to package.json (e.g. \"node\": \">=20\") or add a .nvmrc file.\n\nApply the following fix: Add an \"engines\" field to package.json (e.g. \"node\": \">=20\") or add a .nvmrc file.. Verify the resolution by running the full test suite inside the worker sandbox under the target Node.js LTS version (see Sandbox and verification below).\n\n## Sandbox and verification\n\nAll fixes are applied and verified inside the worker sandbox (Docker, no host mounts):\n1. `npm install` (or the detected package manager)\n2. `npm run build` if a build script exists\n3. `npm test`\n\nFailure exits the sandbox loop and feeds the log to the Resurrect step.\n",
+            ".kiro/specs/resurrection/tasks.md": "# Resurrection – Tasks\n\n## Overview\n\nOne task per autopsy finding. Tasks are ordered fatal first.\n\n## Tasks\n\n- [ ] 1. No lockfile found\n  - Acceptance criterion: a lockfile (package-lock.json, yarn.lock, or pnpm-lock.yaml) exists at the repo root\n  - Evidence: Neither package-lock.json, yarn.lock, nor pnpm-lock.yaml was found at the repo root.\n  - Hint: Run `npm install`, `yarn`, or `pnpm install` to generate a lockfile and commit it.\n\n- [ ] 2. 3 dependencies are behind by one or more major versions\n  - Acceptance criterion: all production dependencies are within one major of their latest published version\n  - Evidence: adm-zip: ^0.4.7 → 0.6.1, mocha: ^2.2.5 → 12.0.3, should: ^7.0.4 → 13.2.3\n  - Hint: Review each package's migration guide and update to the latest major version.\n\n- [ ] 3. CI configuration is obsolete\n  - Acceptance criterion: a CI workflow file exists under .github/workflows/\n  - Evidence: A .travis.yml file is present but no GitHub Actions workflows were found. Travis CI free tier ended in 2020.\n  - Hint: Migrate CI to GitHub Actions by adding a workflow file under .github/workflows/.\n\n- [ ] 4. 10 known vulnerabilities in dependencies\n  - Acceptance criterion: npm audit reports zero critical or high severity vulnerabilities\n  - Evidence: 10 LOW across 2 packages\n  - Hint: Run `npm audit fix` or manually upgrade the affected packages to patched versions.\n\n- [ ] 5. Node.js version could not be determined\n  - Acceptance criterion: Node.js version is declared in .nvmrc or package.json engines field\n  - Evidence: No engines field, .nvmrc, or .node-version file was found in this repository.\n  - Hint: Add an \"engines\" field to package.json (e.g. \"node\": \">=20\") or add a .nvmrc file.\n",
+            ".kiro/hooks/test-on-save.json": "{\n  \"version\": \"v1\",\n  \"hooks\": [\n    {\n      \"name\": \"test-on-save\",\n      \"trigger\": \"PostFileSave\",\n      \"description\": \"Run the repo test suite after saving a source file\",\n      \"matcher\": \".*\\\\.(js|jsx|mjs|cjs)$\",\n      \"action\": {\n        \"type\": \"command\",\n        \"command\": \"mocha --reporter spec test/*.js\",\n        \"timeout\": 120\n      }\n    }\n  ]\n}"
+          },
+          "nodeVersion": "22.23.4",
+          "npmVersion": "10.9.9"
+        }
+      }
+    }
+  ],
+  "result": {
+    "repo": "juampi92/auto-updater",
+    "status": "resurrected",
+    "stopReason": "green after deterministic fixes",
+    "baseline": {
+      "exitCode": 2,
+      "durationMs": 4776,
+      "counts": {
+        "pass": 19,
+        "fail": 2
+      },
+      "outputTail": "npm warn deprecated to-iso-string@0.0.2: to-iso-string has been deprecated, use @segment/to-iso-string instead.\nnpm warn deprecated minimatch@0.3.0: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue\nnpm warn deprecated mkdirp@0.5.1: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated mkdirp@0.3.0: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)\nnpm warn deprecated glob@3.2.11: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated jade@0.26.3: Jade has been renamed to pug, please install the latest version of pug instead of jade\n\nadded 26 packages, and audited 27 packages in 3s\n\n10 vulnerabilities (1 moderate, 5 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (247ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    1) should have the file\n\r    2) should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  19 passing (766ms)\n  2 failing\n\n  1) Fire Commands: Extract should have the file:\n\n      AssertionError: expected false to be true\n      + expected - actual\n\n      -false\n      +true\n      \n      at Assertion.fail (node_modules/should/lib/assertion.js:180:17)\n      at prop.value (node_modules/should/lib/assertion.js:65:17)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:61:42)\n      at process.processImmediate (node:internal/timers:484:21)\n\n  2) Fire Commands: Extract should remove the update file:\n     Error: ENOENT: no such file or directory, unlink 'test/assets/updatedfile.js'\n      at Object.unlinkSync (node:fs:1948:11)\n      at Context.<anonymous> (test/fire-commands.extract.test.js:65:8)\n      at process.processImmediate (node:internal/timers:484:21)\n\n\n\n"
+    },
+    "final": {
+      "exitCode": 0,
+      "durationMs": 2519,
+      "counts": {
+        "pass": 21,
+        "fail": 0
+      },
+      "outputTail": "\nchanged 1 package, and audited 27 packages in 1s\n\n9 vulnerabilities (1 moderate, 4 high, 4 critical)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> auto-updater@1.0.2 test\n> mocha --reporter spec test/*.js\n\n\n\n  Diff Dependencies\n\r    ✓ should fire the command\n\r    ✓ should compare the right dependencies\n\n  Event Emitter\n\r    ✓ should have methods\n\r    ✓ should add listeners\n\r    ✓ should delete listeners\n\r    ✓ should have emit disabled\n\n  Fire Commands: Check\n    Check up-to-date\n\r      ✓ should check JSONS and version\n    Check out-dated\n\r      ✓ should check JSONS and versions\n\n  Fire Commands: Download\n    Download update\n\r      ✓ starting download\n\r      ✓ should download and check  (203ms)\n\r      ✓ should have the file\n\r      ✓ should already exist\n\r      ✓ should remove the update file\n\n  Fire Commands: Extract\n\r    ✓ should copy the update\n\r    ✓ should have the update ready\n\r    ✓ should extract\n\r    ✓ should have the file\n\r    ✓ should remove the update file\n\n  Basic Initialization\n\r    ✓ should inherit EventEmitter\n\r    ✓ should have the default values\n\r    ✓ should change properties using use\n\n\n  21 passing (295ms)\n\n"
+    },
+    "fixes": [
+      {
+        "kind": "deterministic",
+        "description": "Add engines.node >=22 and .nvmrc targeting Node 22 LTS",
+        "filesTouched": [
+          "package.json",
+          ".nvmrc"
+        ],
+        "diff": "diff --git a/.nvmrc b/.nvmrc\nnew file mode 100644\nindex 0000000..2bd5a0a\n--- /dev/null\n+++ b/.nvmrc\n@@ -0,0 +1 @@\n+22\ndiff --git a/package.json b/package.json\nindex 7bb1bdc..d5a5370 100644\n--- a/package.json\n+++ b/package.json\n@@ -26,7 +26,7 @@\n   },\n   \"license\": \"GPL-2.0\",\n   \"engines\": {\n-    \"node\": \"*\"\n+    \"node\": \">=22\"\n   },\n   \"devDependencies\": {\n     \"mocha\": \"^2.2.5\",\n"
+      },
+      {
+        "kind": "deterministic",
+        "description": "Bump 'adm-zip' to latest version 0.6.1",
+        "filesTouched": [
+          "package.json"
+        ],
+        "diff": "diff --git a/package.json b/package.json\nindex d5a5370..ba84509 100644\n--- a/package.json\n+++ b/package.json\n@@ -8,7 +8,7 @@\n   },\n   \"main\": \"./auto-updater\",\n   \"dependencies\": {\n-    \"adm-zip\": \"^0.4.7\",\n+    \"adm-zip\": \"^0.6.1\",\n     \"node-promise\": \"^0.5.12\",\n     \"underscore\": \"^1.8.3\"\n   },\n"
+      }
+    ],
+    "diff": "diff --git a/.nvmrc b/.nvmrc\nnew file mode 100644\nindex 0000000..2bd5a0a\n--- /dev/null\n+++ b/.nvmrc\n@@ -0,0 +1 @@\n+22\ndiff --git a/package-lock.json b/package-lock.json\nindex d82c3cc..727b58e 100644\n--- a/package-lock.json\n+++ b/package-lock.json\n@@ -9,7 +9,7 @@\n       \"version\": \"1.0.2\",\n       \"license\": \"GPL-2.0\",\n       \"dependencies\": {\n-        \"adm-zip\": \"^0.4.7\",\n+        \"adm-zip\": \"^0.6.1\",\n         \"node-promise\": \"^0.5.12\",\n         \"underscore\": \"^1.8.3\"\n       },\n@@ -18,16 +18,16 @@\n         \"should\": \"^7.0.4\"\n       },\n       \"engines\": {\n-        \"node\": \"*\"\n+        \"node\": \">=22\"\n       }\n     },\n     \"node_modules/adm-zip\": {\n-      \"version\": \"0.4.16\",\n-      \"resolved\": \"https://registry.npmjs.org/adm-zip/-/adm-zip-0.4.16.tgz\",\n-      \"integrity\": \"sha512-TFi4HBKSGfIKsK5YCkKaaFG2m4PEDyViZmEwof3MTIgzimHLto6muaHVpbrljdIvIrFZzEq/p4nafOeLcYegrg==\",\n+      \"version\": \"0.6.1\",\n+      \"resolved\": \"https://registry.npmjs.org/adm-zip/-/adm-zip-0.6.1.tgz\",\n+      \"integrity\": \"sha512-Xwrja8nx9e5o2N1my4DsKCeKpdrnACyr1wtbPxBDgGzKzKyE9kRtBFA8mWldI+RVlD7CBZNWY/wQ2+ydwOR6kQ==\",\n       \"license\": \"MIT\",\n       \"engines\": {\n-        \"node\": \">=0.3.0\"\n+        \"node\": \">=14.0\"\n       }\n     },\n     \"node_modules/commander\": {\ndiff --git a/package.json b/package.json\nindex 7bb1bdc..ba84509 100644\n--- a/package.json\n+++ b/package.json\n@@ -8,7 +8,7 @@\n   },\n   \"main\": \"./auto-updater\",\n   \"dependencies\": {\n-    \"adm-zip\": \"^0.4.7\",\n+    \"adm-zip\": \"^0.6.1\",\n     \"node-promise\": \"^0.5.12\",\n     \"underscore\": \"^1.8.3\"\n   },\n@@ -26,7 +26,7 @@\n   },\n   \"license\": \"GPL-2.0\",\n   \"engines\": {\n-    \"node\": \"*\"\n+    \"node\": \">=22\"\n   },\n   \"devDependencies\": {\n     \"mocha\": \"^2.2.5\",\n",
+    "kiroPack": {
+      ".kiro/steering/product.md": "---\ninclusion: always\n---\n\n# Product: auto-updater\n\n## Summary\n\nauto-updater — Automatically updates your client version when is outdated by the repository. According to the README: \"Auto-Updater — [![Build Status](https://travis-ci.org/juampi92/auto-updater.svg)](https://travis-ci.org/juampi92/auto-updater)[![Dependencies](https://david-dm.org/juampi92/auto-updater.svg)](https://david-dm.org/juampi92/auto-updater)\". Keywords: auto-updater, automatic, auto, update, updater.\n\n## Description\n\nAutomatically updates your client version when is outdated by the repository\n\n## README excerpt\n\nAuto-Updater — [![Build Status](https://travis-ci.org/juampi92/auto-updater.svg)](https://travis-ci.org/juampi92/auto-updater)[![Dependencies](https://david-dm.org/juampi92/auto-updater.svg)](https://david-dm.org/juampi92/auto-updater)\n\n## Repository\n\n- GitHub: https://github.com/juampi92/auto-updater\n- Keywords: auto-updater, automatic, auto, update, updater\n",
+      ".kiro/steering/tech.md": "---\ninclusion: always\n---\n\n# Tech: auto-updater\n\n## Runtime\n\n- Current Node.js: 22\n- Target Node.js (LTS): 22\n- Package manager: npm\n- Module style: CJS\n- TypeScript: no\n\n## Dependencies\n\n| Package | Declared range | Type |\n|---------|----------------|------|\n| adm-zip | ^0.6.1 | dep |\n| mocha | ^2.2.5 | devDep |\n| node-promise | ^0.5.12 | dep |\n| should | ^7.0.4 | devDep |\n| underscore | ^1.8.3 | dep |\n",
+      ".kiro/steering/structure.md": "---\ninclusion: always\n---\n\n# Structure: auto-updater\n\n## Layout\n\n| Path | Description |\n|------|-------------|\n| test/ | tests |\n\n## Top-level files\n\n.gitignore, .npmignore, .nvmrc, .travis.yml, auto-updater.js, package-lock.json, package.json, README.md, updatedfile.js\n\n## Conventions\n\n- Module style: CJS\n- Language: JavaScript\n- Test framework: mocha\n- Linter: none\n",
+      ".kiro/specs/resurrection/requirements.md": "# Resurrection – Requirements\n\n## Overview\n\nAddress the 5 finding(s) identified in the autopsy report for juampi92/auto-updater.\nFindings are ordered by severity (fatal first).\n\n## Requirements\n\n### REQ-R1 No lockfile found\n\n**Severity**: serious\n**Evidence**: Neither package-lock.json, yarn.lock, nor pnpm-lock.yaml was found at the repo root.\n**Acceptance criterion**: a lockfile (package-lock.json, yarn.lock, or pnpm-lock.yaml) exists at the repo root\n\n### REQ-R2 3 dependencies are behind by one or more major versions\n\n**Severity**: serious\n**Evidence**: adm-zip: ^0.4.7 → 0.6.1, mocha: ^2.2.5 → 12.0.3, should: ^7.0.4 → 13.2.3\n**Acceptance criterion**: all production dependencies are within one major of their latest published version\n\n### REQ-R3 CI configuration is obsolete\n\n**Severity**: minor\n**Evidence**: A .travis.yml file is present but no GitHub Actions workflows were found. Travis CI free tier ended in 2020.\n**Acceptance criterion**: a CI workflow file exists under .github/workflows/\n\n### REQ-R4 10 known vulnerabilities in dependencies\n\n**Severity**: minor\n**Evidence**: 10 LOW across 2 packages\n**Acceptance criterion**: npm audit reports zero critical or high severity vulnerabilities\n\n### REQ-R5 Node.js version could not be determined\n\n**Severity**: minor\n**Evidence**: No engines field, .nvmrc, or .node-version file was found in this repository.\n**Acceptance criterion**: Node.js version is declared in .nvmrc or package.json engines field\n",
+      ".kiro/specs/resurrection/design.md": "# Resurrection – Design\n\n## Overview\n\nEach section below gives a remediation plan for one autopsy finding identified in juampi92/auto-updater.\n\n## REQ-R1: No lockfile found\n\n**Category**: hygiene\n**Fix hint**: Run `npm install`, `yarn`, or `pnpm install` to generate a lockfile and commit it.\n\nApply the following fix: Run `npm install`, `yarn`, or `pnpm install` to generate a lockfile and commit it.. Verify the resolution by running the full test suite inside the worker sandbox under the target Node.js LTS version (see Sandbox and verification below).\n\n## REQ-R2: 3 dependencies are behind by one or more major versions\n\n**Category**: outdated-majors\n**Fix hint**: Review each package's migration guide and update to the latest major version.\n\nApply the following fix: Review each package's migration guide and update to the latest major version.. Verify the resolution by running the full test suite inside the worker sandbox under the target Node.js LTS version (see Sandbox and verification below).\n\n## REQ-R3: CI configuration is obsolete\n\n**Category**: hygiene\n**Fix hint**: Migrate CI to GitHub Actions by adding a workflow file under .github/workflows/.\n\nApply the following fix: Migrate CI to GitHub Actions by adding a workflow file under .github/workflows/.. Verify the resolution by running the full test suite inside the worker sandbox under the target Node.js LTS version (see Sandbox and verification below).\n\n## REQ-R4: 10 known vulnerabilities in dependencies\n\n**Category**: vulnerabilities\n**Fix hint**: Run `npm audit fix` or manually upgrade the affected packages to patched versions.\n\nApply the following fix: Run `npm audit fix` or manually upgrade the affected packages to patched versions.. Verify the resolution by running the full test suite inside the worker sandbox under the target Node.js LTS version (see Sandbox and verification below).\n\n## REQ-R5: Node.js version could not be determined\n\n**Category**: runtime\n**Fix hint**: Add an \"engines\" field to package.json (e.g. \"node\": \">=20\") or add a .nvmrc file.\n\nApply the following fix: Add an \"engines\" field to package.json (e.g. \"node\": \">=20\") or add a .nvmrc file.. Verify the resolution by running the full test suite inside the worker sandbox under the target Node.js LTS version (see Sandbox and verification below).\n\n## Sandbox and verification\n\nAll fixes are applied and verified inside the worker sandbox (Docker, no host mounts):\n1. `npm install` (or the detected package manager)\n2. `npm run build` if a build script exists\n3. `npm test`\n\nFailure exits the sandbox loop and feeds the log to the Resurrect step.\n",
+      ".kiro/specs/resurrection/tasks.md": "# Resurrection – Tasks\n\n## Overview\n\nOne task per autopsy finding. Tasks are ordered fatal first.\n\n## Tasks\n\n- [ ] 1. No lockfile found\n  - Acceptance criterion: a lockfile (package-lock.json, yarn.lock, or pnpm-lock.yaml) exists at the repo root\n  - Evidence: Neither package-lock.json, yarn.lock, nor pnpm-lock.yaml was found at the repo root.\n  - Hint: Run `npm install`, `yarn`, or `pnpm install` to generate a lockfile and commit it.\n\n- [ ] 2. 3 dependencies are behind by one or more major versions\n  - Acceptance criterion: all production dependencies are within one major of their latest published version\n  - Evidence: adm-zip: ^0.4.7 → 0.6.1, mocha: ^2.2.5 → 12.0.3, should: ^7.0.4 → 13.2.3\n  - Hint: Review each package's migration guide and update to the latest major version.\n\n- [ ] 3. CI configuration is obsolete\n  - Acceptance criterion: a CI workflow file exists under .github/workflows/\n  - Evidence: A .travis.yml file is present but no GitHub Actions workflows were found. Travis CI free tier ended in 2020.\n  - Hint: Migrate CI to GitHub Actions by adding a workflow file under .github/workflows/.\n\n- [ ] 4. 10 known vulnerabilities in dependencies\n  - Acceptance criterion: npm audit reports zero critical or high severity vulnerabilities\n  - Evidence: 10 LOW across 2 packages\n  - Hint: Run `npm audit fix` or manually upgrade the affected packages to patched versions.\n\n- [ ] 5. Node.js version could not be determined\n  - Acceptance criterion: Node.js version is declared in .nvmrc or package.json engines field\n  - Evidence: No engines field, .nvmrc, or .node-version file was found in this repository.\n  - Hint: Add an \"engines\" field to package.json (e.g. \"node\": \">=20\") or add a .nvmrc file.\n",
+      ".kiro/hooks/test-on-save.json": "{\n  \"version\": \"v1\",\n  \"hooks\": [\n    {\n      \"name\": \"test-on-save\",\n      \"trigger\": \"PostFileSave\",\n      \"description\": \"Run the repo test suite after saving a source file\",\n      \"matcher\": \".*\\\\.(js|jsx|mjs|cjs)$\",\n      \"action\": {\n        \"type\": \"command\",\n        \"command\": \"mocha --reporter spec test/*.js\",\n        \"timeout\": 120\n      }\n    }\n  ]\n}"
+    },
+    "nodeVersion": "22.23.4",
+    "npmVersion": "10.9.9"
+  }
+}

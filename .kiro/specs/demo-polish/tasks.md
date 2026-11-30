@@ -52,7 +52,7 @@ Make the existing features demo-ready within three days. Tasks are ordered by de
   - Update llm tests: request body carries the new `max_tokens`; prompt contains the sentence rule; length-stop logs a warning; cache token logging unchanged
   - Verify: Vitest (`LLM_PROVIDER=none`, all network mocked), `tsc --noEmit`, `next build`
 
-- [ ] 6. Commit real recording and write README (REQ-D2.5, REQ-D6)
+- [x] 6. Commit real recording and write README (REQ-D2.5, REQ-D6)
   - Depends on: 2, 3, 4, 5
   - Run one live resurrection of `juampi92/auto-updater` with `REPLAY_DIR` set; copy the resulting `owner__name.json` to `fixtures/replays/`. If Docker or the LLM is unavailable, mark this sub-step blocked and do not synthesize a file
   - Create `README.md`: what it is, screenshot placeholders under `docs/screenshots/`, run instructions (web, worker, Docker), env var table (taken from `process.env` usages in the code), "How Kiro was used"
