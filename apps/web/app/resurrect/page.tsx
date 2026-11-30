@@ -1,7 +1,11 @@
-/** /resurrect?repo=owner/name&jobId=<uuid> - RSC shell for the live resurrection view. */
+/**
+ * /resurrect?repo=owner/name[&jobId=<uuid>] - RSC shell for the live resurrection view.
+ * Without a jobId the client launcher starts the job from the stored autopsy report.
+ */
 
 import Link from 'next/link';
 import { ResurrectPage } from '../../components/ResurrectPage';
+import { ResurrectLauncher } from '../../components/ResurrectLauncher';
 import { isValidJobId, isValidRepo } from '../../lib/worker-proxy';
 
 interface PageProps {
@@ -17,11 +21,15 @@ export default async function Page({ searchParams }: PageProps) {
   const repo = first(sp.repo);
   const jobId = first(sp.jobId);
 
+  if (isValidRepo(repo) && jobId === undefined) {
+    return <ResurrectLauncher repo={repo} />;
+  }
+
   if (!isValidRepo(repo) || !isValidJobId(jobId)) {
     return (
       <div className="min-h-screen bg-stone-950 text-stone-100 p-8">
         <p role="alert" className="text-red-400">
-          Invalid resurrection link: expected ?repo=owner/name and a job id.
+          Invalid resurrection link: expected ?repo=owner/name.
         </p>
         <Link href="/graveyard" className="text-purple-400 underline">
           Back to the graveyard

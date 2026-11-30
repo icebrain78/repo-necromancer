@@ -18,6 +18,7 @@
     "./extract-node-version": "./src/extract-node-version.ts",
     "./resolve-lts-alias": "./src/resolve-lts-alias.ts",
     "./classify-repo": "./src/classify-repo.ts",
+    "./report-handoff": "./src/report-handoff.ts",
     "./sort-tombstones": "./src/sort-tombstones.ts",
     "./autopsy/resolve-min-version": "./src/autopsy/resolve-min-version.ts",
     "./autopsy/cap-dependencies": "./src/autopsy/cap-dependencies.ts",

@@ -9,6 +9,7 @@
 
 import Link from 'next/link';
 import type { TombstoneData } from '@repo-necromancer/core/types';
+import { tombstoneAutopsyHref } from '@repo-necromancer/core/report-handoff';
 import { StatusBadge } from './StatusBadge';
 
 interface TombstoneCardProps {
@@ -31,6 +32,7 @@ function glowStyle(card: TombstoneData): React.CSSProperties {
 }
 
 export function TombstoneCard({ card }: TombstoneCardProps) {
+  const autopsyHref = tombstoneAutopsyHref(card);
   return (
     <article
       aria-label={`${card.name} – ${card.status}`}
@@ -38,9 +40,9 @@ export function TombstoneCard({ card }: TombstoneCardProps) {
       style={glowStyle(card)}
     >
       <h2 className="font-serif text-stone-100 text-lg font-semibold">
-        {card.status === 'Dead' ? (
+        {autopsyHref !== null ? (
           <Link
-            href={`/autopsy?repo=${encodeURIComponent(card.owner)}/${encodeURIComponent(card.name)}`}
+            href={autopsyHref}
             className="hover:text-stone-300 underline underline-offset-2"
           >
             {card.name}

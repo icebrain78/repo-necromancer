@@ -10,7 +10,7 @@ Make the existing features demo-ready within three days. Tasks are ordered by de
 
 ## Tasks
 
-- [ ] 1. Wire the flow end to end (REQ-D1)
+- [x] 1. Wire the flow end to end (REQ-D1)
   - Depends on: none
   - Update `apps/web/components/ResurrectButton.tsx`: enabled "Resurrect" button that stores the `AutopsyReport` in `sessionStorage` and navigates to `/resurrect?repo={owner}/{name}`; autopsy page passes the report as a prop
   - Update `apps/web/app/resurrect/page.tsx` / `ResurrectPage.tsx`: read and clear the stored report, POST it to the job-start route; if missing, rebuild the report or show an error state (never start with an empty report)
