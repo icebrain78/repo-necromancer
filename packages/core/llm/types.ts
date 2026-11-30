@@ -1,4 +1,16 @@
-import type { AutopsyReport } from '../src/types.js';
+import type { AutopsyFinding, AutopsyReport } from '../src/types.js';
+
+/** Input for `generateFixDiff`. Callers must not include secrets in `relevantFiles`. */
+export interface FixDiffContext {
+  /** Tail of the failing build/test output. */
+  failingOutput: string;
+  /** Repo-relative path -> file content for files likely involved. */
+  relevantFiles: Record<string, string>;
+  /** Autopsy findings for the repo. */
+  findings: AutopsyFinding[];
+  /** Prior diffs already tried, oldest first. */
+  history: string[];
+}
 
 /**
  * Minimal interface every LLM provider must implement.
@@ -19,6 +31,12 @@ export interface LlmProvider {
     repoName: string,
     description: string,
   ): Promise<string>;
+
+  /**
+   * Returns a unified diff (suitable for `git apply`) that attempts to fix
+   * `context.failingOutput`, or `""` when no fix is proposed.
+   */
+  generateFixDiff(context: FixDiffContext): Promise<string>;
 }
 
 /**

@@ -1,5 +1,11 @@
 import type { AutopsyReport } from '../src/types.js';
-import type { LlmProvider, LlmConfig } from './types.js';
+import type { LlmProvider, LlmConfig, FixDiffContext } from './types.js';
+import {
+  FIX_DIFF_SYSTEM_PROMPT,
+  buildFindingsBlock,
+  buildFixDiffUserContent,
+  stripDiffFences,
+} from './fix-diff-prompt.js';
 
 /** Stable system prompt for autopsy narrative, sent with prompt-caching enabled. */
 const NARRATIVE_SYSTEM_PROMPT =
@@ -67,19 +73,41 @@ export class AnthropicProvider implements LlmProvider {
   }
 
   /**
+   * Requests a unified diff. The system prompt and the autopsy findings are
+   * each sent as a cached block; cache token counts are logged.
+   */
+  async generateFixDiff(context: FixDiffContext): Promise<string> {
+    const text = await this.#callMessages(
+      FIX_DIFF_SYSTEM_PROMPT,
+      buildFixDiffUserContent(context),
+      { maxTokens: 4096, extraSystem: [buildFindingsBlock(context)] },
+    );
+    return stripDiffFences(text);
+  }
+
+  /**
    * Shared internal caller: sends a single-turn chat message with a cached
    * system prompt and returns the first text content block.
    */
-  async #callMessages(systemPrompt: string, userContent: string): Promise<string> {
+  async #callMessages(
+    systemPrompt: string,
+    userContent: string,
+    opts: { maxTokens?: number; extraSystem?: string[] } = {},
+  ): Promise<string> {
     const body = {
       model: this.model,
-      max_tokens: 512,
+      max_tokens: opts.maxTokens ?? 512,
       system: [
         {
           type: 'text',
           text: systemPrompt,
           cache_control: { type: 'ephemeral' },
         },
+        ...(opts.extraSystem ?? []).map((text) => ({
+          type: 'text',
+          text,
+          cache_control: { type: 'ephemeral' },
+        })),
       ],
       messages: [
         {

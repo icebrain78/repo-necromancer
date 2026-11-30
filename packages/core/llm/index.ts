@@ -1,10 +1,11 @@
 import type { AutopsyReport } from '../src/types.js';
-import type { LlmConfig, LlmProvider } from './types.js';
+import type { FixDiffContext, LlmConfig, LlmProvider } from './types.js';
+import { filterSecrets } from '../src/resurrect/secret-filter.js';
 import { NoneProvider } from './none-provider.js';
 import { AnthropicProvider } from './anthropic-provider.js';
 import { LocalProvider } from './local-provider.js';
 
-export type { LlmProvider, LlmConfig } from './types.js';
+export type { LlmProvider, LlmConfig, FixDiffContext } from './types.js';
 export { NoneProvider, buildNarrative } from './none-provider.js';
 
 /**
@@ -103,5 +104,41 @@ export async function polishProductSummary(
   } catch (err) {
     console.error('[llm] polishProductSummary failed, using rawSummary:', err);
     return rawSummary;
+  }
+}
+
+/**
+ * Asks the active LLM provider for a unified diff that fixes
+ * `context.failingOutput`.
+ *
+ * - `none` provider: returns `""` without any network call.
+ * - Files are passed through `filterSecrets` before leaving the process.
+ * - On any error (including missing config) returns `""` so the fix loop
+ *   can stop with "no progress".
+ */
+export async function generateFixDiff(context: FixDiffContext): Promise<string> {
+  const rawProvider = process.env['LLM_PROVIDER'] ?? 'none';
+  const providerName =
+    rawProvider === 'anthropic' || rawProvider === 'local' ? rawProvider : 'none';
+
+  const config: LlmConfig = { provider: providerName };
+  const anthropicApiKey = process.env['ANTHROPIC_API_KEY'];
+  if (anthropicApiKey !== undefined) config.anthropicApiKey = anthropicApiKey;
+  const anthropicModel = process.env['ANTHROPIC_MODEL'];
+  if (anthropicModel !== undefined) config.anthropicModel = anthropicModel;
+  const localBaseUrl = process.env['LOCAL_LLM_BASE_URL'];
+  if (localBaseUrl !== undefined) config.localBaseUrl = localBaseUrl;
+  const localModel = process.env['LOCAL_LLM_MODEL'];
+  if (localModel !== undefined) config.localModel = localModel;
+
+  try {
+    const provider = createLlmProvider(config);
+    return await provider.generateFixDiff({
+      ...context,
+      relevantFiles: filterSecrets(context.relevantFiles),
+    });
+  } catch (err) {
+    console.error('[llm] generateFixDiff failed, returning empty diff:', err);
+    return '';
   }
 }

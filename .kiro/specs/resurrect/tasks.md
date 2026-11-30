@@ -50,7 +50,7 @@ Build the Resurrect feature: a worker (`apps/worker`) that clones a dead repo, r
     - Unit test: single-event log → emitted immediately
     - Property test: total wall time is always ≤ maxDurationMs + 50 ms (tolerance); all input events are emitted exactly once in input order
 
-- [ ] 5. LLM fix-diff extension (core + llm)
+- [x] 5. LLM fix-diff extension (core + llm)
   - Depends on: autopsy task 5 (LLM provider module), 1
   - Add `generateFixDiff(context: FixDiffContext): Promise<string>` to `packages/core/llm/types.ts` where `FixDiffContext` contains `failingOutput`, `relevantFiles`, `findings`, `history` (prior diffs)
   - Implement `generateFixDiff` in `none-provider.ts` returning `""` (no-op)

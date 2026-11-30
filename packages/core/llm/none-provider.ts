@@ -1,5 +1,5 @@
 import type { AutopsyReport } from '../src/types.js';
-import type { LlmProvider } from './types.js';
+import type { FixDiffContext, LlmProvider } from './types.js';
 
 /**
  * Deterministic LLM provider that builds a narrative from structured findings
@@ -24,6 +24,11 @@ export class NoneProvider implements LlmProvider {
    */
   async polishProductSummary(rawSummary: string): Promise<string> {
     return rawSummary;
+  }
+
+  /** No-op: the none provider never proposes a fix. */
+  async generateFixDiff(_context: FixDiffContext): Promise<string> {
+    return '';
   }
 }
 

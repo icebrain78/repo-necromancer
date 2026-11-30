@@ -1,5 +1,11 @@
 import type { AutopsyReport } from '../src/types.js';
-import type { LlmProvider, LlmConfig } from './types.js';
+import type { LlmProvider, LlmConfig, FixDiffContext } from './types.js';
+import {
+  FIX_DIFF_SYSTEM_PROMPT,
+  buildFindingsBlock,
+  buildFixDiffUserContent,
+  stripDiffFences,
+} from './fix-diff-prompt.js';
 
 /** System prompt identical to the Anthropic provider for consistency. */
 const NARRATIVE_SYSTEM_PROMPT =
@@ -64,18 +70,32 @@ export class LocalProvider implements LlmProvider {
     return this.#callChat(POLISH_SYSTEM_PROMPT, userContent);
   }
 
+  /** Requests a unified diff from the OpenAI-compatible endpoint. */
+  async generateFixDiff(context: FixDiffContext): Promise<string> {
+    const text = await this.#callChat(
+      `${FIX_DIFF_SYSTEM_PROMPT}\n\n${buildFindingsBlock(context)}`,
+      buildFixDiffUserContent(context),
+      4096,
+    );
+    return stripDiffFences(text);
+  }
+
   /**
    * Shared internal caller: single-turn chat completion against the
    * OpenAI-compatible endpoint.
    */
-  async #callChat(systemPrompt: string, userContent: string): Promise<string> {
+  async #callChat(
+    systemPrompt: string,
+    userContent: string,
+    maxTokens = 512,
+  ): Promise<string> {
     const body = {
       model: this.model,
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: userContent },
       ],
-      max_tokens: 512,
+      max_tokens: maxTokens,
       stream: false,
     };
 
